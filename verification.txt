@@ -1,0 +1,15 @@
+Cyclic witnesses for a free affine action 29
+Affine permutation and translation identities 120280
+Equal-cell representative checks 2056
+Compositions of dyadic probability projections 3000
+Two-block pushforward comparisons 864
+Cylinder and truncated-cone round trips 16800
+Bottom or side constraints 12120
+Fixed top faces 4800
+Orientation corrections at swaps 64
+Rational rotation and interpolation identities 245
+Polygon radial boundaries 600
+Nonfixed interval motions 968
+Collapsed interval samples 25
+Power and visit-index comparisons 139968
+Surviving signed return comparisons 1296

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this preprint."
+type: generic
+title: "Conjugacy of minimal homeomorphisms of the infinite-dimensional torus"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://ghoulrabbit.github.io/minimal-conjugacy-infinite-torus/"
+repository-code: "https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus"

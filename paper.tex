@@ -1,0 +1,630 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\grp}{E_{\mathrm{grp}}}
+\newcommand{\Orb}{\operatorname{Orb}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\conj}{\mathrel{\simeq_{\mathrm{top}}}}
+\hypersetup{pdftitle={Conjugacy of minimal homeomorphisms of the infinite-dimensional torus},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Conjugacy of minimal homeomorphisms\\of the infinite-dimensional torus\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Topological conjugacy of minimal homeomorphisms of the countable product of circles is Borel bireducible with the universal orbit equivalence relation of Polish group actions. This answers Question 1.2 of Vejnar. The same degree occurs for orbit equivalence, even among Haar-preserving models of one zero-entropy probability system with every nonzero power strictly ergodic. We construct a uniformly rigid torus system with free permutation symmetries. At a sequence of shrinking scales we read probability vectors from different torus coordinates. A relative approximation by homeomorphisms keeps the resulting extension on the torus. Paired returns between asymptotic classes recover an arbitrary compact metric space and distinguish all nonzero powers.
+
+\section{Conjugacy on a prescribed connected space}
+
+Let $\TT=\mathbb R/\mathbb Z$ and let $\TT_\infty=\TT^{\NN}$ have the product topology and Haar probability $m$. Vejnar \cite[Question 1.2]{vej} asked for the classification complexity of minimal invertible systems on $\TT_\infty$. The choice of space matters. On one circle a minimal homeomorphism is conjugate to an irrational rotation. On the two-dimensional torus Peng \cite[Theorem 1.3]{peng} proved that countable structures no longer suffice. We obtain the full Polish group orbit degree on the infinite-dimensional torus.
+
+Here is the geometric problem. Suppose a probability vector on a grid of $N$ points records a position in a large simplex. At the next scale we want a finer grid, and we want arbitrary permutations of that grid to act on its probability vectors. The natural place to put the new coordinates is farther out in the product of circles. Simply reading successive coordinates near a singular set can change the topology when the graph is closed. Even in one dimension the closure of the graph of $\sin(1/t)$ at zero is no longer locally connected. We shall change the active coordinates through a continuous family of homeomorphisms and prove that forgetting each successive approximation to the label is a near-homeomorphism.
+
+All compact spaces in this paper are metrizable. Let $Q=[0,1]^{\NN}$ and let $\KK(Q)$ denote the nonempty compact subsets of $Q$ with the Vietoris topology. We write $K\cong L$ for homeomorphism and $S\conj T$ for topological conjugacy. On $\Homeo(X)$ we use uniform convergence of maps and inverses. The closed subgroup preserving a probability $\nu$ is denoted by $\Homeo(X,\nu)$. A homeomorphism is minimal if every two-sided orbit is dense, and strictly ergodic if it is minimal and uniquely ergodic.
+
+\begin{theorem}\label{thm:main}
+There is a Borel map
+\[
+                 \KK(Q)\longrightarrow\Homeo(\TT_\infty,m),
+                       \qquad K\longmapsto S_K ,
+\]
+with the following properties.
+\begin{enumerate}
+\item Every nonzero power of every $S_K$ is strictly ergodic with invariant probability $m$ and has zero topological entropy.
+\item The original maps admit restrictions to invariant dense $G_\delta$ sets of full measure that are mutually conjugate by measure-preserving homeomorphisms.
+\item For nonzero integers $p,q$,
+\[
+                   S_K^p\conj S_L^q
+                   \quad\Longleftrightarrow\quad K\cong L\ \text{and}\ p=q .
+\]
+The same equivalence holds for conjugacy by Haar-preserving homeomorphisms.
+\end{enumerate}
+\end{theorem}
+
+A Borel reduction preserves and reflects equivalence. Write $\grp$ for an orbit relation universal under Borel reduction among Borel actions of Polish groups. Two systems are orbit equivalent if a homeomorphism takes every orbit onto an orbit, and flip conjugate if one is conjugate to the other or to its inverse.
+
+\begin{corollary}\label{cor:main}
+On the infinite-dimensional torus, each of conjugacy, flip conjugacy and orbit equivalence of minimal homeomorphisms is Borel bireducible with $\grp$.
+
+The conclusions hold for Haar-preserving minimal homeomorphisms with Haar-preserving witnesses. They hold even on the Borel class of Haar-preserving homeomorphisms with all nonzero powers strictly ergodic that realize the one probability system of Theorem~\ref{thm:main}.
+\end{corollary}
+
+\begin{proof}
+Let $J$ be a homeomorphism that sends each orbit of $S$ into an orbit of $T$, with $S,T$ minimal on $\TT_\infty$. The closed sets
+\[
+                   \{x:JSx=T^n Jx\},\qquad n\in\ZZ,
+\]
+cover the torus and are disjoint by aperiodicity. Join any two points by a path, choosing a path in each circle. The inverse images of the displayed sets partition $[0,1]$ into closed sets after empty pieces are discarded. Connectedness excludes a nontrivial finite partition and Sierpiński's theorem \cite{sier} excludes a countably infinite one. Hence the exponent is constant. If orbits are mapped onto orbits, it must be $1$ or $-1$. Thus orbit equivalence is flip conjugacy. In fact there exists a homeomorphism sending $S_K^p$-orbits into $S_L^q$-orbits exactly when $K\cong L$ and $q\mid p$. Indeed the constant exponent $n$ is nonzero and Theorem~\ref{thm:main} applied to $p$ and $qn$ gives necessity. A conjugacy of the original maps gives sufficiency.
+
+Zielinski's theorem \cite[Theorem 1]{ziel} gives the lower bound by reduction to homeomorphism of compacta in $Q$. Apply Theorem~\ref{thm:main} with powers $1$ and $\pm1$. The upper bounds follow from the conjugation action of the homeomorphism group and its product with the two-element group acting by inversion. For the measured version use the closed subgroup preserving $m$.
+
+Minimality is a $G_\delta$ condition, since finitely many iterates of each nonempty basic open set must cover the space. Unique ergodicity is Borel. The graph of invariant probabilities is closed, so the existence of two invariant probabilities at distance at least $1/n$ in a compatible metric is closed by compactness. Finally the natural map from $\Homeo(\TT_\infty,m)$ to the weak Polish group of invertible measure transformations modulo null sets \cite[Chapter I]{actions} is continuous, by $L^1$ approximation of indicators by continuous functions. In that group a conjugacy class is the injective continuous image of the Polish coset space modulo the closed centralizer. It is Borel by Lusin--Souslin \cite[Theorem 15.1]{kech}. Taking the inverse image gives the last Borel restriction. Upper bounds restrict from the full actions.
+\end{proof}
+
+\subsection{Relation to earlier constructions}
+
+Dai, Deng, Shi, Wu and Yang \cite[Theorem 1.1]{dai} obtained the universal degree for minimal compact systems with the space allowed to vary. Their use of finite permutations and graph closures makes it possible to lift homeomorphisms of compacta. The fixed-space construction of \cite{fixed} uses two visits to a singular set to record a limiting motion between connected components of a cantoroid. On a torus the entire space is one component. We instead recover the fibers as asymptotic classes, a dynamical invariant also used by Peng \cite[Section 2.1]{peng}. The torus construction requires a different realization of both the symmetries and the singularities.
+
+The first requirement is a minimal system that has no distinct asymptotic points and implements independent permutations at infinitely many scales. Section~\ref{sec:base} builds one by approximation by conjugation, with exact identities on prescribed return arcs. The second is to keep the topology of the torus after taking the graph closure. Denjoy--Rees constructions \cite{rees,bcl} modify the dynamics locally on manifolds. Our labels require an unbounded number of coordinates near one singular set. Sections~\ref{sec:convex}--\ref{sec:labels} give a finite-dimensional projection argument and a relative inverse limit construction for these labels. The remaining sections introduce the limiting motion, recover the compactum from the dynamics and put all systems on the same measured torus.
+
+\section{A rigid torus system with prescribed returns}\label{sec:base}
+
+The base system must do two jobs. It must have no distinct asymptotic points, so that the exceptional fibers will be recognizable. It must also commute with arbitrary finite permutations at countably many scales. Permuting equal torus factors gives the required linear representations near zero, but the permutation action has fixed points. If a nonidentity symmetry of a minimal system fixes a point, it fixes its entire dense orbit. We therefore add a free affine action on a separate factor.
+
+\subsection{A sequence of simplices}
+
+Let $\Prob(Q)$ be the compact space of Borel probabilities on the Hilbert cube $Q$ with the weak topology. Equip $Q$ with the weighted sum of the coordinate distances with weights $2^{-i}$, starting at $i=1$. For $j\ge1$ let $W_j$ consist of the grid points with first $j$ coordinates in $\{k2^{-j}:0\le k\le 2^j\}$ and all further coordinates zero. Write
+\[
+          N_j=|W_j|,\qquad d_j=N_j-1,\qquad A_j=\Prob(W_j).
+\]
+Write $\iota_j:A_j\to\Prob(Q)$ for inclusion. For $x\in Q$ round each of its first $j$ coordinates independently to the two enclosing grid points with probabilities giving mean $x_i$, and put zero in the remaining coordinates. On grid coordinates use exact rounding. Integrating this finite distribution against $\mu$ defines a continuous affine map $P_j:\Prob(Q)\to A_j$.
+
+For $m\le j$ put $P_{mj}=P_m\iota_j$. Then
+\[
+                  P_{mj}P_j=P_m,\qquad P_j\iota_j=\id .
+\]
+Indeed the probabilities at level $m$ are multilinear on every finer grid box, so averaging them under independent fine rounding preserves them. In particular $P_{mj}$ maps onto $A_m$. The measures $\iota_jP_j\mu$ converge weakly to $\mu$ uniformly in $\mu$, by uniform continuity of each continuous test function. It follows that the $P_j$ identify $\Prob(Q)$ with the inverse limit of the $A_j$. Surjectivity also follows from compactness and realization of every finite compatible list.
+
+\subsection{Free symmetries and torus coordinates}
+
+Every nontrivial finite group $F$ acts freely by affine maps on some finite torus. For each nonidentity $a\in F$ let $C=\langle a\rangle$ act on the circle by an injective homomorphism $\chi:C\to\TT$. Use the torus of functions
+\[
+      \{u:F\to\TT:u(gc)=u(g)+\chi(c)\text{ for }c\in C\},
+\]
+one independent value per right $C$-orbit in $F$. Left translation of the argument, $(b u)(g)=u(b^{-1}g)$, acts by permutations and translations on these coordinates. The element $a$ has no fixed point since $(a u)(1)=u(1)-\chi(a)$. Take the product over all nonidentity $a$. This construction gives the factors $D_j$ for $G_j=\operatorname{Sym}(W_j)$ below.
+
+For $G_j=\operatorname{Sym}(W_j)$ put $G=\prod_{j\ge1}G_j$. Let $V_j\subset\mathbb R^{W_j}$ be the subspace of coordinate sum zero, $\Lambda_j=V_j\cap\mathbb Z^{W_j}$, and
+\[
+                  Z_j=V_j/\Lambda_j,\qquad U_j=\TT^{d_j+1}.
+\]
+Here $\TT=\mathbb R/\mathbb Z$. Use on $Z_j$ the quotient Euclidean metric scaled by a positive constant so its diameter is at most one. In a sufficiently small chart about zero use correspondingly scaled Euclidean coordinates, in which distance from zero is Euclidean norm. On $U_j$ use the maximum of the circle distances. Choose finite tori $D_j$ with free affine $G_j$-actions as just constructed. Set
+\[
+  X=\TT\times M,\qquad M=\TT^2\times\prod_{j\ge1}(D_j\times Z_j\times U_j).
+\]
+Thus $X$ is an infinite-dimensional torus. The group $G_j$ acts on $D_j$ as specified and on $Z_j$ by permutations of the coordinates. It fixes all other factors. Write
+\[
+               x=(\theta,\xi,(d'_j,z_j,u_j)_{j\ge1}) .
+\]
+We reserve $\xi\in\TT^2$ for two scalar labels. The $U_j$ are reserve blocks used in identifying the topology of a graph.
+
+\subsection{Averaging on finite products}
+
+\begin{lemma}\label{lem:average}
+Let a finite group $F$ act freely and affinely on a finite torus $P$ of dimension at least two. Write $m_P$ for Haar probability. For any compact family $\mathcal A\subset C(P,\mathbb R)$ and $\epsilon>0$ there is a continuous loop $D:\TT\to\Homeo(P)$ through the identity, constant there near zero, whose members commute with $F$ and preserve $m_P$, such that
+\[
+        \left|\int_{\TT}\varphi(D(t)y)\,dt-\int_P\varphi\,dm_P\right|<\epsilon
+         \qquad (\varphi\in\mathcal A,\ y\in P).
+\]
+\end{lemma}
+
+\begin{proof}
+In a small coordinate ball disjoint from its other $F$-translates choose divergence-free vector fields supported in the ball and equal to the coordinate fields on a smaller ball. For direction $i$ choose $k\ne i$ and use
+\[
+           (\partial_k f)\,\partial_i-(\partial_i f)\,\partial_k
+\]
+with $f$ equal to the $k$th coordinate on the smaller ball and cut off inside the larger one. Spread each field over its translates by pushforward and addition. The resulting fields are equivariant and divergence-free, since the affine action preserves volume. Finitely many such families give fields spanning every tangent space. Their flows commute with $F$ and preserve $m_P$.
+
+Compose the flows in a fixed order with independent times uniform on $[-1,1]$, obtaining a transition kernel $P_0$. There are $c,r>0$ for which
+\[
+         P_0(y,E)\ge c\,m_P(E\cap B(y,r))
+\]
+for all $y$ and Borel $E$. Indeed at time vector zero the derivative in the times is onto. Choose a nonsingular set of time coordinates at a given $y$. The inverse function theorem with parameters gives, for starting points nearby and the other times in a fixed small box, a branch covering a common ball about the original point with a uniform upper bound on the forward Jacobian. Shrink the neighborhood of starting points so that this ball contains a fixed-radius ball about each of them. Integrate over the other times and use a finite cover.
+
+For a sufficiently large $l$ every pair of points can be joined by $l$ steps of length below $r/2$ along a shortest flat geodesic. Integrating over balls of radius $r/8$ about the intermediate points in this chain gives $P_0^l(y,\cdot)\ge\delta m_P$ for some $\delta>0$ independent of $y$. Indeed its density lower bound at the final point is at least $c^l$ times the product of the $l-1$ ball volumes. Since $m_P$ is stationary, writing $P_0^l$ as $\delta m_P$ plus $(1-\delta)$ times a stationary kernel shows that the iterates converge uniformly to the Haar average on bounded families of functions.
+
+Choose a sufficiently long finite composition and approximate its time integral by a finite weighted sum, uniformly in $y$ and $\varphi$ by compactness. Each sampled composition is joined to the identity by scaling all its times to zero. Spend the indicated proportions of the loop at the sampled maps, reserving arbitrarily little time for these connecting paths and a constant interval about zero. The boundedness of $\mathcal A$ proves the estimate.
+\end{proof}
+
+\subsection{Preserving identities on pairs of arcs}
+
+We now work on $X=\TT\times M$ as above. The argument applies whenever $M$ is a countable product of finite tori with blockwise free finite affine actions, allowing additional trivial coordinates. Write $m_X$ for Haar probability. We shall use the following version of approximation by conjugation, related to \cite{fh,gw}.
+
+\begin{proposition}\label{prop:base}
+Fix an irrational $\alpha\in\TT$. There is a Haar-preserving homeomorphism $T$ of $X$ over $\theta\mapsto\theta+\alpha$, commuting with $G$, with the following properties.
+\begin{enumerate}
+\item Every nonzero power is minimal and uniquely ergodic. The map $T$ is uniformly rigid, meaning that $T^{k_i}\to\id$ uniformly for positive $k_i\to\infty$.
+\item There are positive integers $n_i$ divisible by $i!$ with $n_{i+1}/n_i\to\infty$, and pairwise disjoint closed arcs $I_i^\pm$ avoiding zero and tending to zero. With $\theta_i^\pm$ their midpoints,
+\[
+       I_i^+=I_i^-+n_i\alpha,\qquad
+       T^{n_i}(\theta,y)=(\theta+n_i\alpha,y)
+                  \quad(\theta\in I_i^-,\ y\in M).
+\]
+The only distinct members of $B=\{0\}\cup\{\theta_i^-,\theta_i^+:i\ge1\}$ on the same rotation orbit are the displayed pairs.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For a continuous loop $H$ of equivariant Haar-preserving fiber homeomorphisms acting on finitely many initial blocks put
+\[
+        T_H(\theta,y)=
+        (\theta+\alpha,H(\theta+\alpha)H(\theta)^{-1}y).
+\]
+This is conjugate to the rotation times the identity. Begin with $H=\id$, and keep $H$ constant near zero. For each pair of arcs already chosen impose
+\begin{equation}\label{eq:equal}
+                     H(\theta+n_i\alpha)=H(\theta)\qquad(\theta\in I_i^-).
+\end{equation}
+
+We show how to make $T_H$ change arbitrarily little while making the limiting orbit averages of any finite list of continuous test functions uniformly close to their Haar averages. Approximate the tests uniformly by functions $\psi$ of the circle and finitely many initial blocks. Include all blocks used by $H$ and at least one free block. Apply Lemma~\ref{lem:average} there to the compact family
+\[
+                     y\longmapsto\psi(\theta,H(\theta)y)
+\]
+indexed by the circle and the finite list. Extend the resulting loop $D$ by the identity on the tail. Replace $H$ first tentatively by $H(\theta)D(q\theta)$, where $q$ is a large positive integer with $q\alpha$ very close to zero in the circle. Such $q$ are arbitrarily large. The resulting map and its inverse approach those for $H$ as $q\alpha\to0$ by uniform continuity. Moreover
+\[
+ \int_{\TT}\psi(\theta,H(\theta)D(q\theta)y)\,d\theta
+  -\int_{\TT^2}\psi(\theta,H(\theta)D(t)y)\,d\theta\,dt
+             \longrightarrow 0
+\]
+uniformly in $y$ as $q\to\infty$. On the $q$ equal subintervals freeze the first circle argument at the left endpoint and integrate over a full turn of the second. By the averaging lemma the double integral is as close as desired to the Haar average of $\psi$.
+
+We correct this tentative loop to preserve \eqref{eq:equal} exactly. For the finitely many old positive arcs choose continuous functions $\chi_i$ equal to one there with disjoint supports avoiding zero and all other old arcs. Let $a_i$ be a representative of $q n_i\alpha$ of least absolute value. Use
+\[
+          H'(\theta)=H(\theta)D\left(q\theta-\sum_i\chi_i(\theta)a_i\right).
+\]
+Each $a_i$ tends to zero when $q\alpha\to0$, since the old $n_i$ are fixed. Thus the correction is uniformly small in maps and inverses and preserves the strict integral estimates with any preassigned slack. At corresponding points of each old pair the new arguments of $D$ are equal modulo one. Also $H'$ is constant on a neighborhood of zero.
+
+For any nonzero $p$, the averages along $(T_{H'})^p$ starting at $(\theta,H'(\theta)y)$ converge uniformly in $\theta,y$ to
+\[
+                         \int_{\TT}\psi(t,H'(t)y)\,dt .
+\]
+This follows from unique ergodicity of the rotation by $p\alpha$ and compactness of the family of functions of $t$ indexed by $y$. Hence for finitely many tests and exponents one can enforce the desired accuracy at some common finite averaging length, an open condition on homeomorphisms. Also $T_{H'}$ has arbitrarily large uniform rigidity times since it is conjugate to the rotation times the identity.
+
+At stage $i$ impose the finite average conditions with error $2^{-i}$ for the first $i$ functions of a countable dense list in $C(X,\mathbb R)$ and $1\le |p|\le i$, at a length at least $i$. Choose a new increasing rigidity time with uniform error below $2^{-i}$. Inside the neighborhood of constancy about zero, away from all old arcs, choose a new pair of closed arcs within distance $2^{-i}$ of zero. Indeed take $n_i$ a sufficiently large multiple of $i!$ with $n_i\alpha$ sufficiently close to zero and $n_i>i n_{i-1}$ for $i>1$. Choose a midpoint and its translate avoiding the countably many points on earlier orbits, including the orbit of zero, and then choose equal small radii. This gives \eqref{eq:equal} for the new pair.
+
+At every stage take a closed ball about the new map in the uniform metric on maps and inverses, of diameter below $2^{-i}$, inside the preceding open ball and the open conditions just imposed. The approximation step allows the center to be inside the preceding ball. Completeness gives a limit $T$. The closed identities on the pairs persist by convergence of each fixed iterate. The limit preserves Haar measure and commutes with $G$. The finite average conditions force every invariant probability of each nonzero power to agree with Haar on the dense list, by integrating the averages. Full support then implies minimality, since any nonempty closed invariant set supports an invariant probability.
+\end{proof}
+
+The base has entropy zero. For any finite measurable partition $\mathcal P$, uniform rigidity implies $H_{m_X}(T^{-k_i}\mathcal P\mid\mathcal P)\to0$, by approximating the indicators of the atoms in $L^1$ by continuous functions. The entropy rate of $\mathcal P$ is at most this conditional entropy for each $i$, by conditioning on the entire past and using invariance. Taking the supremum gives zero.
+
+\section{Projections of convex bodies}\label{sec:convex}
+
+Our labels will live in probability simplices. Two difficulty levels occur already for finite labels. First, an affine map between simplices usually has fibers of different dimensions at the boundary. We want to read such a map from a fixed block of coordinates. Second, at a transition between scales we need to change the block continuously, keeping control of the label throughout the transition.
+
+Write $C^a=[-1,1]^a$, with $C^0$ a point. A convex body will always be taken in its affine hull, identified with Euclidean space. A homeomorphism of two bodies carries boundary to boundary by invariance of domain.
+
+\begin{lemma}\label{lem:projection}
+Let $P:D\to A$ be an affine surjection of convex bodies of dimensions $d$ and $a$. There are homeomorphisms
+\[
+      h_s:D\longrightarrow A\times C^{d-a}\qquad(0<s\le 1)
+\]
+depending continuously on $s$ such that $\pr_1 h_s\to P$ uniformly as $s\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+Use affine coordinates making $P$ the coordinate projection. Put the origin in the interior of $D$ and use its image as the origin of $A$. Put $D'=A\times C^{d-a}$. For a body $K$ containing zero in its interior let $p_K$ be its gauge, $p_K(x)=\inf\{r>0:x\in rK\}$. Put
+\[
+           K_s=\{x:p_K(x)^2+s\|x\|_2^2\le1\}.
+\]
+The bodies $K_s$ are strictly convex and converge to $K$. The radial homeomorphisms $K\to K_s$ and their inverses converge uniformly to the identity. This follows from the radial length $(p_K(u)^2+s)^{-1/2}$ in a unit direction $u$.
+
+Here is the matching we use between two strictly convex bodies $L,L'$ containing zero in their interiors. Map their projections onto the first $a$ coordinates to one another by the radial homeomorphism, scaling linearly along each ray. Over corresponding interior points match the fibers by translating their centroids to zero, matching radially in the common vertical space and translating back. Over a boundary point the fiber is a singleton, since a supporting hyperplane to the projection pulls back to a supporting hyperplane of a strictly convex body. Use the unique matching there. The same prescription for $a=0$ just matches the full bodies. Zero-dimensional vertical fibers need no radial map.
+
+We give the continuity details since we shall vary the bodies. For full-dimensional bodies converging in Hausdorff distance to a full-dimensional body, compact subsets of the interior are eventually in the approximating bodies. Indeed the support functions converge uniformly on the unit sphere and an interior compact set has a positive margin in every supporting inequality. At an interior point of a projection the corresponding fiber contains an interior point of the body. To see this, extend the segment from the projection of an interior point a little beyond the required point, lift that endpoint and interpolate. Every point in the fiber is approached within it by interior points, by interpolating again. These points persist under small variations of both the body and the projected point. This gives the lower Hausdorff inclusion for the fibers. The upper one follows by compactness. At a boundary point the upper inclusion and the singleton property suffice.
+
+For interior fibers the centroids vary continuously by convergence of indicators off their boundaries, which are Lebesgue null. The radial lengths about these centers vary continuously by the interior and exterior tests just given. The same argument applies to projected bodies about zero. At a boundary of the projection, continuity follows from uniqueness in the target fiber. This proves joint continuity whenever the limiting bodies are strictly convex. The inverse matching exchanges the two bodies. In particular the matching from a body to itself is the identity.
+
+Apply this construction to $D_s,D'_s$, preceded and followed by the radial identifications with $D,D'$. Their projections converge to the same body $A$. The radial maps between the projections consequently tend uniformly to the identity, which proves the claim.
+\end{proof}
+
+For a simplex $A$ of dimension $a$ centered at its barycenter, put
+\[
+             D=A\times A\times A\times[-1,1].
+\]
+Write its coordinates as $(x_0,x_1,x_2,w)$. For $i=1,2$ let $J_i$ exchange $x_0,x_i$ and multiply $w$ by $(-1)^a$.
+
+\begin{lemma}\label{lem:swap}
+For every $\eta>0$ there is a continuous path $J(t)$ of homeomorphisms of $D$ from $J_1$ to $J_2$ such that
+\[
+ \sup_{0\le t\le1,\ x\in D}
+ \left\|\pr_0 J(t)x-\big((1-t)x_1+t x_2\big)\right\|_2<\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $b(t)=((1-t)^2+t^2)^{1/2}$. Take a continuous path of orthogonal maps $O_t$ of determinant one from $J_1$ to $J_2$ having first block
+\[
+                         ((1-t)x_1+t x_2)/b(t).
+\]
+Indeed start with $J_1$ and rotate the two input blocks $1,2$ through the angle with cosine $(1-t)/b(t)$ and sine $t/b(t)$, choosing the sign giving the displayed formula. At $t=1$ the result and $J_2$ have the same first block. Their quotient on the output side fixes that block and belongs to the special orthogonal group on its complement. Connect this correction to the identity inside that group and postcompose along the path.
+
+With $D_s$ as in Lemma~\ref{lem:projection}, map $D$ radially to $D_s$, apply $O_t$, match $O_tD_s$ to $D_s$ by the construction in that proof using the first block, and return radially to $D$. The resulting path has the exact endpoints, since $J_1,J_2$ preserve $D_s$ and commute with radial identification. As $s\downarrow0$ the first projections of $O_tD_s$ converge uniformly in $t$ to
+\[
+                    ((1-t)A+tA)/b(t)=A/b(t).
+\]
+These bodies contain a common ball about zero for small $s$. Thus their radial identifications to $\pr_0 D_s$ differ uniformly from multiplication by $b(t)$ by a quantity tending to zero. This follows also by compactness of the parameter interval and continuity of radial lengths. The outer radial identifications tend to the identity. Taking $s$ small proves the assertion.
+\end{proof}
+
+\section{Resolving an angular coordinate}\label{sec:angular}
+
+A continuous surjection of compact metric spaces is a \emph{near-homeomorphism} if it is uniformly approximable by homeomorphisms. Suppose both spaces project onto a fixed compact space $X$, the surjection is over $X$, and $F\subset X$ is closed. We shall say that the approximation is \emph{relative to the complement of neighborhoods of $F$} if for every open $U\supset F$ the approximants can be required to agree with the given surjection over $X\setminus U$.
+
+We recall the inverse limit argument of Brown \cite{brown} in the needed relative form. Suppose $X_0=X$ and all bonding maps $p_n:X_n\to X_{n-1}$ have the preceding property with the same $F$. Then the inverse limit projection to $X$ has it too. Indeed on the limit $Z$ take a product metric with terms of diameter at most $2^{-j-1}$ in coordinate $j$, and write $\pi_j$ for the projections. Starting with $h_0=\id_X$, construct homeomorphisms $h_n:X_n\to X$ by composing $h_{n-1}$ with increasingly close relative approximations to $p_n$. By uniform continuity we can make successive maps $h_n\pi_n$ differ by arbitrarily small prescribed positive amounts. At stage $n$ the minimum separation of the images of pairs at distance at least $2^{-n}$ is positive if such pairs exist, since a fiber of $\pi_n$ has diameter at most $2^{-n-1}$. Require all subsequent changes together to be less than a third of this minimum, and require total change less than a given tolerance. Geometric budgets decreased at each stage achieve both requirements. The uniform limit is injective and is onto as a uniform limit of surjections from a compact space. All maps agree with $\pi_0$ off the given neighborhood.
+
+Here is the local problem for a single bonding map. We include the case that the projection forgets all labels. Write $\|\,\cdot\,\|_\infty$ for the maximum norm. On a product of a coordinate block $z\in\mathbb R^d$ and a compact parameter space $E$, put
+\[
+                 r=\max\{\|z\|_\infty,e(y)\},\qquad y\in E,
+\]
+where $e\ge0$ is continuous. Work on $r\le R$ with $R>0$. Assume every $y$ with $e(y)=0$ is approached by points with $e>0$. For a homeomorphism $\alpha:C^d\to D$ onto a convex body, take the closed graph of the label $\alpha(z/r)$ defined for $r>0$. By a closed graph here and below we mean the closure of the graph on the stated domain. At $r=0$ it has the full fiber $D$, by taking $z=e(y)v$ with $v\in C^d$ as $e(y)\to0$.
+
+\begin{lemma}\label{lem:angle}
+Let $P:D\to A$ be an affine surjection onto a convex body of dimension $a\le d$. The map from the closed graph of $\alpha(z/r)$ to the closed graph of $P\alpha(z/r)$, applying $P$ to the label, is a near-homeomorphism. Approximants can agree with this map for $r\ge\delta$ for every $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+We first give the construction for $D=C^a\times C^b$, $a+b=d$, with $\alpha$ the identity and $P$ the first projection. Write $E_0=e(y)$. In the full graph the points with $r\le\delta<R$ have coordinates
+\[
+   (y,r,u,v),\quad u\in C^a,\quad v\in C^b,\quad z=(ru,rv),
+   \qquad E_0\le r\le\delta .
+\]
+In addition we require at least one of
+\[
+          r=E_0,\qquad \|u\|_\infty=1,\qquad \|v\|_\infty=1 .
+\]
+At $r=0$ the first condition holds. In the smaller graph the coordinates are
+\[
+    (y,s,u,w),\quad z'=(su,w),\quad \|w\|_\infty\le s,\quad E_0\le s\le\delta ,
+\]
+with at least one of $s=E_0$, $\|u\|_\infty=1$, $\|w\|_\infty=s$. A block of dimension zero has norm zero.
+
+Hold $y,u$ fixed. In variables $(r,\delta v)$ the cylinder
+\[
+       [E_0,\delta]\times\delta C^b
+\]
+must be sent to the truncated cone
+\[
+             \{(s,w): E_0\le s\le\delta,\ \|w\|_\infty\le s\}.
+\]
+For $E_0<\delta$ match the two bodies radially about their common interior point $((E_0+\delta)/2,0)$. This fixes the entire top face. It takes the bottom and sides together onto the bottom and sides, since these are the boundary minus the relative interior of the top face. Thus it respects the listed conditions, even for $E_0=0$ when the bottom of the cone is one point. For $E_0=\delta$ use the identity. Continuity there follows because the cone is contained in the cylinder and contains its concentric contraction by $E_0/\delta$. The construction is continuous for $E_0<\delta$ by continuity of radial lengths. This gives a homeomorphism by compactness and bijectivity. It fixes the retained label $u$, changes $z$ by at most $2\delta$, and agrees with the original map on the top. Extend by that map outside the cylinder.
+
+For general $P$ choose a homeomorphism $\beta:C^a\to A$ and put
+\[
+        k_t=(\beta^{-1}\times\id)\,h_t\,\alpha:C^d\longrightarrow C^a\times C^{d-a}
+\]
+using Lemma~\ref{lem:projection}. Thus $\beta\pr_1 k_t$ converges uniformly to $P\alpha$. Assume $\delta<\min(1,R)$. Change coordinates on the full graph by replacing $z$ with $r k_\delta(z/r)$ for $r>0$, using $k_\delta\alpha^{-1}$ on the label at zero. On the smaller graph replace $z$ with
+\[
+                        r k_{\min(r,\delta)}(z/r)
+\]
+and use $\beta^{-1}$ on the label at zero. Each replacement preserves $r$, since a cube homeomorphism preserves its boundary. They give homeomorphisms to the respective product models just treated. For the second change of coordinates continuity at zero follows from uniform convergence of $\beta\pr_1 k_t$ to $P\alpha$. On each graph the coordinate $y$ stays fixed.
+
+Apply the product construction between these two models and undo the second coordinate change. For $r\ge\delta$ the two coordinate changes agree on the base. Below $\delta$ both base blocks have norm at most $\delta$. The retained product label is unchanged in the middle step. Before and after that step its image by $\beta$ differs from the corresponding projected label by at most
+\[
+                 \sup_{0<t\le\delta}\|\beta\pr_1 k_t-P\alpha\|_\infty ,
+\]
+where here the norm on maps is uniform. This tends to zero and proves the approximation.
+\end{proof}
+
+The distinction between the two coordinate changes is essential. On the smaller graph the varying map must read the exact limiting projection. Using a fixed positive parameter on the full graph keeps the discarded coordinates distinguishable on the exceptional fiber.
+
+\section{Moving a probability label through torus coordinates}\label{sec:labels}
+
+\subsection{The radial coordinate}
+
+Let $B\subset\TT$ be a nonempty closed set. Use on $X$ the maximum product metric with weights one on the initial factors and $2^{-j}$ on the $j$th triple, with the $D_j$ metrics bounded by one. Define
+\[
+ r(x)=\max\left\{\operatorname{dist}(\theta,B),\ \|\xi\|_\infty,\
+          \sup_j 2^{-j}\max\{\|z_j\|,\|u_j\|_\infty\}\right\}.
+\]
+Norms of torus coordinates denote distances from zero. Its zero set $F$ consists of the points with $\theta\in B$ and all the $z_j,u_j,\xi$ zero. All $D_j$ coordinates are free. This function is $G$-invariant. Pick a strictly decreasing sequence $r_j\downarrow0$ with $2r_1<1/4$ so small that for $r\le2r_j$ the coordinates of $Z_i,U_i$ for $i\le j+1$ lie in the indicated linear charts. We can require $r_{j+1}<r_j/3$.
+
+Choose a permutation-equivariant homeomorphism $\rho_j$ from the closed Euclidean unit ball in $V_j$ onto $A_j$, by radial scaling about the barycenter. For $r_{j+1}\le r=r(x)\le r_j$ put
+\[
+     t=\frac{r_j-r}{r_j-r_{j+1}},\qquad
+     v_i=\frac{2^{-i}z_i}{r}\quad(i=j,j+1),
+\]
+using the scaled chart coordinates. Define
+\begin{equation}\label{eq:label}
+       \mu(x)=(1-t)\iota_j\rho_j(v_j)
+                         +t\iota_{j+1}\rho_{j+1}(v_{j+1}).
+\end{equation}
+The endpoint formulas coincide on adjacent shells. Put $c(x)=\xi/r\in C^2$ for $0<r\le r_1$. Extend $(\mu,c)$ continuously to $r\ge r_1$ by interpolating the formulas $\iota_1\rho_1(v_1),\xi/r$ to a constant pair by $r=2r_1$. Denote this map on $X\setminus F$ by $f$.
+
+At every $x\in F$ its cluster set is $\Prob(Q)\times C^2$. Indeed set $r=r_j$ by using a reserve coordinate in $U_1$, leave $\theta,d'_i$ unchanged, and prescribe $v_j=\rho_j^{-1}(P_j\mu)$ and $\xi=r_j c$. Set all remaining coordinates that enter $r$ to zero. The resulting points approach $x$ and their labels approach $(\mu,c)$. The closure of the graph of $f$ will be denoted by $\Gamma$.
+
+\subsection{Reading a fixed coarse coordinate}
+
+\begin{lemma}\label{lem:straighten}
+For each $m\ge1$ the closed graph $\Gamma_m$ of $(P_m\mu,c)$ near $F$ is isomorphic, by a change of the base coordinates, to the angular graph of Lemma~\ref{lem:angle} with label body $A_m\times C^2$. The change preserves $r$, fixes $F$ pointwise and uses the original labels over $F$. In particular, under this identification any further projection of the labels by an affine map is the corresponding projected angular graph.
+\end{lemma}
+
+\begin{proof}
+Choose a homeomorphism $\beta:C^{d_m}\to A_m$. Use the first $d_m$ coordinates of the reserve $U_m$ as a common block, and its last coordinate as the extra variable in Lemma~\ref{lem:swap}. Normalize the chart coordinates of that reserve by $2^{-m}/r$. Denote the normalized common block by $v_0$ and the last variable by $w$. For each $j\ge m$ use Lemma~\ref{lem:projection} to fix a homeomorphism
+\[
+       H_j:\overline{\mathbb B}(V_j)\longrightarrow A_m\times C^{d_j-d_m},
+       \qquad
+       \|\pr_1H_j-P_{mj}\rho_j\|_\infty<2^{-j}.
+\]
+On the shell $[r_{j+1},r_j]$ first write the three blocks in coordinates
+\[
+         x_0=\beta(v_0),\qquad
+         (x_1,y_1)=H_j(v_j),\qquad
+         (x_2,y_2)=H_{j+1}(v_{j+1}).
+\]
+Act on $(x_0,x_1,x_2,w)$ by the path of Lemma~\ref{lem:swap} at the parameter $t$ of \eqref{eq:label} with tolerance $2^{-j}$. Leave $y_1,y_2$ fixed. Undo the three changes of coordinates and undo normalization.
+
+For fixed $r$ this operation is defined on the entire product of the three normalized balls. It is a homeomorphism preserving the boundary of the product. Restrict now to the points with actual radius $r$. If a changed block attained the maximum defining $r$, the normalized input lies on this boundary, so some changed block still attains it. Otherwise the unchanged coordinates already determine $r$. Thus the calculation defines a radius-preserving homeomorphism, with inverse obtained at the same radius. At a common endpoint both formulas just exchange $x_0$ with the simplex coordinate of the shared block and change $w$ by the same sign. Every unshared block is untouched. The changes therefore agree exactly at the endpoints.
+
+This defines a homeomorphism $L_m$ of $r\le r_m$ off $F$. Both it and its inverse move points by at most $2r$ in the product metric and so extend by the identity on $F$. The unnormalized scalar coordinates $\xi$ have been left unchanged. For $r_{j+1}\le r(x)\le r_j$ the normalized reserve output satisfies
+\[
+               \|\beta(v_0(L_m x))-P_m\mu(x)\|_2\le 2^{1-j}.
+\]
+The estimate follows from the interpolation in \eqref{eq:label} and the two approximation bounds. It tends to zero on approach to $F$.
+
+Use as $z$ of Lemma~\ref{lem:angle} the weighted first $d_m$ coordinates of $U_m$ together with $\xi$. Use the other factors as $y$ and their maximum contribution to $r$ as $e(y)$. The spare coordinate of $U_m$ allows positive values of $e$ approaching every zero. The angular homeomorphism is $\alpha=\beta\times\id_{C^2}$. Send a regular graph point to the angular graph over $L_m x$, and a point above $F$ to itself in the label coordinates. The estimate proves continuity at $F$. The map is bijective on the compact graphs by the full cluster property. The same estimate after applying any fixed affine projection proves the last assertion with exactly the same base change.
+\end{proof}
+
+\begin{proposition}\label{prop:graph}
+The projection $\Gamma\to X$ is a near-homeomorphism relative to the complement of neighborhoods of $F$.
+\end{proposition}
+\begin{proof}
+Put $\Gamma_0=X$. To handle $\Gamma_m\to\Gamma_{m-1}$, straighten the higher graph and its projection together by Lemma~\ref{lem:straighten}. Apply Lemma~\ref{lem:angle} with $P=P_{m-1,m}\times\id$ for $m>1$, and with the constant projection for $m=1$. The approximations agree with the bonding map on a neighborhood of the outer edge of the chart, so extend them by that map elsewhere. The fixed coordinate changes on the compact chart preserve uniform approximation. Outside $F$ the bonding map already is a homeomorphism over the base.
+
+The inverse limit is $\Gamma$. Over $X\setminus F$ the point is forced, and over $F$ the compatible labels are exactly $\Prob(Q)\times C^2$. Compactness gives the identification. The relative inverse limit argument of Section~\ref{sec:angular} finishes the proof.
+\end{proof}
+
+\section{The motion of an exceptional fiber}\label{sec:motion}
+
+Take $T,B,n_i,I_i^\pm$ from Proposition~\ref{prop:base}. Henceforth $F,r,f$ are defined with this $B$. For $K\in\KK(Q)$ write $K^0$ for its copy in the face of $Q$ obtained by inserting an initial zero coordinate. Put
+\[
+        \widehat K=\{\delta_x:x\in K^0\}\subset\Prob(Q),\qquad
+        b_K(\mu)=\operatorname{dist}(\mu,\widehat K),
+\]
+using any compatible metric of diameter at most one on $\Prob(Q)$. All distances vary continuously in $(K,\mu)$. Write the scalar coordinates of the label in $C^2$ as $(2u-1,v)$, so that $0\le u\le1$ and $|v|\le1$. Define
+\begin{align*}
+ D_K^*&=\{(\mu,u,z):0\le u\le1,\ |z|\le u+b_K(\mu)\},\\
+ q_K(\mu,u,v)&=(\mu,u,(u+b_K(\mu))v),\\
+ h_Kq_K(\mu,u,v)&=q_K(\mu,u,v|v|).
+\end{align*}
+The coordinate $v$ collapses exactly when $u=0$ and $\mu\in\widehat K$. The last formula and its inverse respect this collapse and give a homeomorphism of $D_K^*$.
+
+\begin{lemma}\label{lem:recoverK}
+If a homeomorphism $D_K^*\to D_L^*$ conjugates $h_K$ to $h_L^\epsilon$ for $\epsilon\in\{1,-1\}$, then $\epsilon=1$ and $K\cong L$.
+\end{lemma}
+\begin{proof}
+For a homeomorphism $h$ consider the directed pairs of backward and forward limits of its nonfixed points, using points where both limits exist. On each noncollapsed interval of $h_K$ these are the two arrows from the endpoints to the midpoint. The graph of $h_K^{-1}$ reverses them and has a vertex of outdegree two, whereas $h_K$ has none. The closures of the two projections of the directed pairs meet exactly in
+\[
+                        \{(\mu,0,0):\mu\in\widehat K\}.
+\]
+Indeed the normalized endpoint and midpoint coordinates stay distinct away from collapse, and letting $u\downarrow0$ at each $\mu\in\widehat K$ realizes both limits. This intersection is homeomorphic to $K$ and is preserved by conjugacy.
+\end{proof}
+
+We next put this motion into the graph while retaining the torus topology. For each $i$ put
+\[
+                 F_i^\pm=F\cap\{\theta=\theta_i^\pm\}.
+\]
+Take a continuous function $a:X\setminus F\to[0,1]$ equal to one near each $F_i^+$ and zero off the union of
+\[
+                 \{\theta\in\operatorname{int} I_i^+,\quad r<2^{-i}r_1\}.
+\]
+Here ``near'' means on the punctured part of a neighborhood in $X$. Such functions on the individual sets can be summed since the supports can be taken locally finite off $F$. Write $\phi_s(v)=(1-s)v+s v|v|$ for $0\le s\le1$. The observable on $X\setminus F$ is
+\begin{equation}\label{eq:obs}
+       f_K(x)=q_K\big(\mu(x),u(x),\phi_{a(x)}(v(x))\big),
+       \qquad c(x)=(2u(x)-1,v(x)).
+\end{equation}
+
+\begin{proposition}\label{prop:onevisit}
+The closed graph of $f_K$ projects onto $X$ by a near-homeomorphism relative to the complement of neighborhoods of $F$. Each fiber over $F$ has all labels in $D_K^*$. For each $i$, throughout a punctured neighborhood of $F_i^-$,
+\begin{equation}\label{eq:pair}
+                         f_K(T^{n_i}x)=h_K f_K(x).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At a point of $F_i^-$ the iterate $T^{n_i}$ changes only the first circle coordinate in a neighborhood, carrying it near $\theta_i^+$. On sufficiently small neighborhoods the two midpoints are the respective nearest points of $B$, so $r$ is the same before and after the visit. Both formulas for $\mu,c$ are therefore unchanged. The function $a$ is zero at the first visit and one at the second, giving \eqref{eq:pair}.
+
+To obtain the full cluster set, start with the points constructed after \eqref{eq:label} at radii $r_j$. A prescribed scalar output before applying $q_K$ can be obtained by replacing its $v$-coordinate with $\phi_{a(x)}^{-1}(v)$. We choose $a$ above to depend only on $\theta,r$, using cutoff functions of those variables. The reserve coordinate keeps the radius fixed. Thus this replacement leaves $a$ and $\mu$ unchanged. Applying $q_K$ gives every required label.
+
+We describe a homeomorphism to the closed graph $\Gamma$ of the unmodified labels. For $b\ge0$ let
+\[
+              P(b)=\{(u,z):0\le u\le1,\ |z|\le u+b\}.
+\]
+All these polygons contain $(1/2,0)$ in their interior. Let $R_b:P(b)\to C^2$ be the radial homeomorphism taking that center to zero. It depends continuously on $b$, including $b=0$. For example, the reciprocal length in the unit direction $(l,k)$ from the center of $P(b)$ is
+\[
+                     \max\{2|l|,(|k|-l)/(1/2+b)\}.
+\]
+For $0<r\le r_1/2$ change the normalized scalar chart coordinates $(2u-1,v)$ of the base point to
+\begin{equation}\label{eq:square}
+       R_{b+r}\big(u,(u+b+r)\phi_{a(x)}(v)\big),
+                  \qquad b=b_K(\mu(x)).
+\end{equation}
+This is a square homeomorphism for fixed $r,\theta,\mu$, preserving its boundary. Changing only these scalar coordinates therefore preserves $r$ and all three parameters. It gives a homeomorphism of the punctured region that extends as the identity at $F$, since the physical displacement is at most $2r$.
+
+On the graph over $F$ use the label homeomorphism
+\[
+                   (\mu,u,z)\longmapsto(\mu,R_{b_K(\mu)}(u,z)).
+\]
+These rules fit continuously. The term $r\phi_{a(x)}(v)$ in \eqref{eq:square} tends uniformly to zero. Thus convergence of the labels in \eqref{eq:obs} suffices, even when $a(x)$ has no limit. The resulting graph correspondence is a continuous bijection on the compact region $r\le r_1/2$, hence a homeomorphism, covering the stated base homeomorphism.
+
+Apply Proposition~\ref{prop:graph} in these coordinates. Choose approximants equal to the projection for $r\ge r_1/4$ and outside any prescribed neighborhood of $F$. They restrict to homeomorphisms over $r\le r_1/2$, since outside this region the projection is already bijective. Undo both coordinate changes and extend by the projection elsewhere. The fixed coordinate changes are uniformly continuous on the compact region. This proves the relative assertion.
+\end{proof}
+
+\section{The extension and its asymptotic classes}\label{sec:extension}
+
+Let $X_0=X\setminus\bigcup_{j\in\ZZ}T^{-j}F$. This is an invariant dense $G_\delta$ of full Haar measure. Put $P=\Prob(Q)\times[0,1]\times[-2,2]$. In the common compact space $E=X\times P^{\ZZ}$ set
+\[
+        \gamma_K(x)=(x,(f_K(T^i x))_{i\in\ZZ})\quad(x\in X_0),
+             \qquad Y_K=\overline{\gamma_K[X_0]}.
+\]
+The ambient homeomorphism $H:(x,(w_i))\mapsto(Tx,(w_{i+1}))$ restricts to a homeomorphism $H_K$ of $Y_K$. Write $\pi_K:Y_K\to X$ for projection.
+
+\begin{proposition}\label{prop:extension}
+The projection $\pi_K$ is a near-homeomorphism. Every nonzero power of $H_K$ is minimal and uniquely ergodic with invariant probability $\nu_K=(\gamma_K)_*m_X$. For each such power the asymptotic classes are precisely the fibers of $\pi_K$.
+\end{proposition}
+
+\begin{proof}
+Let $I(x)=\{i\in\ZZ:T^ix\in F\}$. By the condition on the circle orbits in Proposition~\ref{prop:base}, there are at most two visits. With two visits at $i<j$, the first circle coordinates are $\theta_l^-,\theta_l^+$, respectively, and $j-i=n_l$ for a unique $l$. In the fiber over $x$, all labels off $I(x)$ are forced by continuity. A single visit has a free label in $D_K^*$, and with two visits the first label is free and the second satisfies
+\begin{equation}\label{eq:relation}
+                                w_j=h_K w_i .
+\end{equation}
+Indeed the cluster set assertion of Proposition~\ref{prop:onevisit} is unchanged when the approaching points are required to lie in $X_0$, by continuity off $F$ and density of $X_0$. Apply this assertion at the first visit, using \eqref{eq:pair} for a second visit. Every remaining coordinate then converges by continuity. In particular the label at either visit parametrizes the entire fiber.
+
+For finite $J\subset\ZZ$ let $Y_K(J)$ be the projection keeping $X$ and just the coordinates of $J$. We prove that adjoining one coordinate $j\notin J$ gives a near-homeomorphism
+\[
+                         Y_K(J\cup\{j\})\to Y_K(J).
+\]
+Write $F_i=T^{-i}F$. For $i\ne j$, $F_i\cap F_j$ is relatively clopen in $F_j$. To see this, the time difference in absolute value must be a unique $n_l$ or there is no intersection. In the former case the appropriate midpoint is isolated in $B$. The iterate between the two arcs acts as the identity on the full torus fiber, so the entire section over that midpoint in $F_j$ gives the intersection. Consequently
+\[
+                      A=F_j\setminus\bigcup_{i\in J}F_i
+\]
+is compact and relatively open in $F_j$. Over the complement of $A$ the new coordinate is determined, either by continuity off $F_j$ or by \eqref{eq:relation} and its inverse. Over any closed set disjoint from $A$ the bonding map therefore restricts to a homeomorphism by compactness.
+
+If $A$ is empty we are done. Otherwise choose a closed neighborhood $C$ of $A$ disjoint from all the old $F_i$ and from $F_j\setminus A$, with $A\subset\operatorname{int}C$. Over $C$ the old graph is a copy of $C$ and the new graph is just the single-coordinate graph of $f_K\circ T^j$ restricted to $C$. By Proposition~\ref{prop:onevisit}, transported by $T^j$, its global projection admits arbitrarily close homeomorphic approximations fixed off any neighborhood of $F_j$. Choose the neighborhood as a union of two open sets with closures inside $\operatorname{int}C$ and $X\setminus C$, respectively, around the two compact parts of $F_j$. A sufficiently close approximation sends the preimage of $C$ exactly onto $C$. Indeed over each of those closures its displacement is smaller than the distance to the opposite region, and it is unchanged elsewhere. The approximation agrees with the projection on a collar of the boundary in the sense of a relative open neighborhood. Glue its restriction to the original bonding map over $X\setminus\operatorname{int}C$. Uniform continuity of the graph identifications over $C$ gives the desired approximation. If $C=X$ use the single-coordinate approximation directly.
+
+Exhausting $\ZZ$ by finite sets beginning with the empty set gives $Y_K$ as the inverse limit, by compactness. Section~\ref{sec:angular} gives the near-homeomorphism onto $X$.
+
+Fix $p\ne0$. A nonempty closed invariant set for $H_K^p$ projects onto $X$ by minimality of $T^p$ and so contains all singleton fibers over $X_0$. Their union is dense. Every invariant probability projects to $m_X$, and $\gamma_K$ is the inverse of the projection on $X_0$. Thus the only possible probability is $\nu_K$. It is invariant and gives a measure isomorphism with the base. In particular the entropy is zero, also topologically by the variational principle \cite{wal}.
+
+Points are called asymptotic when the distance of their forward iterates tends to zero. Two points in a fiber have label sequences differing at at most two coordinates. Shifting by $pn$ sends these differences out of every bounded window as $n\to\infty$, for either sign of $p$. Conversely, a uniformly rigid homeomorphism has no distinct asymptotic points, by taking the times of uniform return to the identity. Every nonzero power of $T$ is uniformly rigid along the same sequence, by continuity of taking a fixed power in the homeomorphism group. Projecting to $X$ proves the converse.
+\end{proof}
+
+\subsection{Lifting every homeomorphism of input compacta}
+
+\begin{proposition}\label{prop:lift}
+If $K\cong L$, then $H_K$ and $H_L$ are topologically conjugate.
+\end{proposition}
+\begin{proof}
+The sets $K^0,L^0$ lie in a face of $Q$, hence are null for product Lebesgue probability and are $Z$-sets. Indeed, moving the initial coordinate slightly inward gives maps arbitrarily close to the identity missing the face. By Oxtoby and Prasad \cite[Theorem 4]{op} any homeomorphism between these copies extends to a product-measure-preserving homeomorphism $R$ of $Q$. The induced pushforward $R_*$ sends $\widehat K$ onto $\widehat L$. Therefore
+\[
+                       \Phi q_K(\mu,u,v)=q_L(R_*\mu,u,v)
+\]
+defines a homeomorphism $\Phi:D_K^*\to D_L^*$ intertwining $h_K,h_L$. This follows from the quotient property on the compact domain, also applied to $R^{-1}$.
+
+For each $j$ partition the first $j$ coordinates into $2^j+1$ equal intervals each, taking half-open intervals except at the last right endpoint. Assign to interval $i$, indexed from zero, the point $i2^{-j}$. This gives an equal-mass Borel partition indexed by $W_j$, with each grid point in its own cell and mesh tending to zero. Join a source cell to a target cell if its image by $R$ meets that cell. Equal masses give Hall's condition for every union of source cells, so there is a permutation $\sigma_j$ with
+\[
+                            \max_{w\in W_j}d(Rw,\sigma_j w)\longrightarrow0 .
+\]
+Indeed the error is at most the target mesh plus the maximum diameter of an image cell.
+
+The element $\sigma=(\sigma_j)\in G$ acts on $X$, commutes with $T$ and preserves $r,F,X_0$. It leaves the scalar coordinates and $a$ unchanged. By equivariance of $\rho_j$, each discrete probability in \eqref{eq:label} is pushed forward by its own permutation. The preceding estimate gives, for every continuous test function $g$ on $Q$,
+\[
+           \int g\,d\mu(\sigma x)-\int g\,dR_*\mu(x)
+                                \longrightarrow0\qquad(r(x)\to0).
+\]
+The bound is uniform in the weights of the probability vectors, and remains valid across shells because both terms use the same affine interpolation. This is why we used probabilities as labels. We conclude by continuity on compact sets that
+\[
+                   d\big(f_L(\sigma x),\Phi f_K(x)\big)\longrightarrow0
+                       \qquad (x\in X_0,\ r(x)\to0).
+\]
+
+Close the correspondence $(\gamma_K(x),\gamma_L(\sigma x))$ for $x\in X_0$. It projects onto both spaces. Above a point over $x$ the target is over $\sigma x$, and at each singular coordinate the target label equals $\Phi$ of the source label, by the last estimate at that iterate. All other labels are forced by the base. These rules give uniqueness in both directions, since $\sigma,\Phi$ are invertible. The correspondence is the graph of a homeomorphism by compactness. Its invariance under $H_K\times H_L$ proves conjugacy.
+\end{proof}
+
+\subsection{Recovering the compactum and the exponent}
+
+\begin{proposition}\label{prop:reverse}
+If $p,q$ are nonzero integers and $H_K^p$ is conjugate to $H_L^q$, then $p=q$ and $K\cong L$.
+\end{proposition}
+\begin{proof}
+For $i\in I(x)$ let $e_{x,i}^K:D_K^*\to\pi_K^{-1}(x)$ be the parametrization by label $i$. If $x_m\to x$, $i\in I(x_m)$ and $I(x)=\{i\}$, then
+\begin{equation}\label{eq:convergence}
+                        e_{x_m,i}^K\longrightarrow e_{x,i}^K
+                          \quad\text{uniformly}.
+\end{equation}
+Indeed for $z_m\to z$ every limit point has base $x$ and label $i$ equal to $z$. These data determine a unique point, and the parameter space is compact.
+
+Fix fiber coordinates $y\in M$ with all $z_j,u_j,\xi$ zero. Put $x_*=(0,y)$, $x_m^\pm=(\theta_m^\pm,y)$. Then $x_m^\pm\to x_*$, $I(x_*)=\{0\}$ and $T^{n_m}x_m^-=x_m^+$. Write $e_m^\pm=e_{x_m^\pm,0}^K$ and $e_*=e_{x_*,0}^K$. The paired visit gives
+\begin{equation}\label{eq:return}
+                       H_K^{n_m} e_m^-(z)=e_m^+(h_Kz).
+\end{equation}
+
+Let $J$ be the conjugacy. By Proposition~\ref{prop:extension} it carries asymptotic classes onto asymptotic classes and so induces a homeomorphism $\bar J$ of $X$, by the quotient property of the projections. Write $y_m^\pm=\bar Jx_m^\pm$ and $y_*=\bar Jx_*$. For large $m$ we have $p\mid n_m$. Thus $J$ changes the return in \eqref{eq:return} to a return of time $a_m=(q/p)n_m$ under $H_L$, with $T^{a_m} y_m^-=y_m^+$.
+
+The diameters of the target fibers over $y_m^-$ and $y_m^+$ stay bounded below. Indeed choose two distinct parameters in $D_K^*$ and use \eqref{eq:convergence} for both sequences followed by $J$. In a summable product metric on $E$, a fiber whose visit times escape all bounded intervals has diameter tending to zero, since only its visit coordinates can vary. We may therefore pass to a subsequence with fixed $i\in I(y_m^-)$ and $j\in I(y_m^+)$. The two times $i,a_m+j$ of $y_m^-$ are eventually distinct. For $\epsilon=\operatorname{sign}(q/p)$ this yields
+\[
+                         a_m+j-i=\epsilon n_{\ell(m)} .
+\]
+The ratios $n_{\ell(m)}/n_m$ tend to $|q/p|$. Because $n_{m+1}/n_m\to\infty$, eventually $\ell(m)=m$. Hence $|q/p|=1$ and then $i=j$. The circle coordinate of $T^i y_*$ is zero, since along the subsequence the corresponding visit points are midpoints tending to zero. Consequently $I(y_*)=\{i\}$.
+
+Let $\pr_i$ denote label coordinate $i$. The map $\Psi=\pr_i J e_*:D_K^*\to D_L^*$ is a homeomorphism. Applying $J$ to \eqref{eq:return} and using the paired visit at the common index gives
+\[
+                  \pr_i J e_m^+(h_Kz)
+                       =h_L^\epsilon\big(\pr_i J e_m^-(z)\big).
+\]
+Negative time reads the earlier member from the later one by the inverse motion. Taking limits gives $\Psi h_K=h_L^\epsilon\Psi$. Lemma~\ref{lem:recoverK} gives $K\cong L$ and $\epsilon=1$, as required.
+\end{proof}
+
+\section{A Borel realization with Haar measure}\label{sec:measure}
+
+Put $\mathbb T_\infty=\TT^{\NN}$ and let $m$ be its Haar probability. The product $X$ is isomorphic as a compact group to $\mathbb T_\infty$. Proposition~\ref{prop:extension} gives a homeomorphism of $\mathbb T_\infty$ onto each $Y_K$. The probability $\nu_K$ is atomless because it projects to $m_X$, and has full support by minimality. The homeomorphic measure theorem for countable products of compact manifolds \cite[Theorem, p.~8]{mp} applies to the countable product of circles. Thus a homeomorphism $\mathbb T_\infty\to Y_K$ can be chosen to transport $m$ to $\nu_K$.
+
+We give the selection argument since choosing such a homeomorphism separately for each $K$ would leave the Borel reduction incomplete. The regular domain $X_0$ is fixed. For every $x\in X_0$, $K\mapsto\gamma_K(x)$ is continuous by \eqref{eq:obs} and continuity of the distance to $\widehat K$. Dominated convergence gives weak continuity of $K\mapsto\nu_K$ as a probability on $E$. In fact $K\mapsto Y_K$ is continuous in Hausdorff distance. Indeed the change in $b_K(\mu)$ is bounded by the Hausdorff distance between the two sets of Dirac masses, uniformly in $\mu$. Formula~\eqref{eq:obs} multiplies that change by a number of absolute value at most one. Thus the graphs vary uniformly on the entire regular domain, and the estimate persists on taking closures.
+
+Let $\mathcal E$ be the space of embeddings of $\mathbb T_\infty$ into $E$ with the uniform topology. It is Polish. Indeed injectivity is expressed by positive minimum distance of the images of pairs at distance at least $1/n$ for every $n$. In $\mathcal E$ put
+\[
+            \mathcal F_K=\{g:g[\mathbb T_\infty]=Y_K,\ g_*m=\nu_K\}.
+\]
+These are nonempty closed sets with Borel graph, by continuity of the image and pushforward operations. They are single orbits under precomposition by $A=\Homeo(\mathbb T_\infty,m)$, the group preserving Haar measure.
+
+For open $U\subset\mathcal E$, the parameters where $\mathcal F_K$ meets $U$ form an analytic set by projection. Its complement is the projection of the graph restricted to $g\notin UA$, since $\mathcal F_K$ is one nonempty orbit. The set $UA$ is open, so the complement is analytic too. By analytic separation \cite[Section 14]{kech} the hitting test is Borel. With a complete compatible metric on $\mathcal E$, choose successively the first basic ball meeting $\mathcal F_K$, of diameter below $2^{-n}$ at step $n$, with closure inside the preceding ball. The centers converge to a Borel choice $g_K\in\mathcal F_K$.
+
+Finally define $S_K=g_K^{-1}H g_K$. Evaluation of the inverse embedding on its image is continuous in the embedding and the image point. Indeed for $g_j\to g$ and $g_j(x_j)\to g(x)$, every limit point of $x_j$ must equal $x$ by compactness and injectivity. All evaluations of $S_K$ and $S_K^{-1}$ are therefore Borel in $K$. Evaluation on a countable dense set gives a Borel map into $A$. The regular part in each model corresponds to $X_0$ by the graph parametrization and is a dense invariant $G_\delta$ of full measure. Proposition~\ref{prop:extension} gives the assertions on powers and entropy. Propositions~\ref{prop:lift} and \ref{prop:reverse} prove the equivalence in Theorem~\ref{thm:main}, since a conjugacy of the original systems conjugates their equal powers. Every such conjugacy preserves Haar probability by unique ergodicity.
+
+\Needspace{8\baselineskip}
+\section*{Acknowledgment}
+
+Zirun Nie initiated the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected Vejnar's question, developed the constructions and proofs, compared the argument with the source papers, carried out a second review of the geometric and dynamical steps, and wrote and revised the manuscript and the finite checks.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{1bp}
+\raggedright
+\bibitem{bcl} F. Béguin, S. Crovisier and F. Le Roux, \emph{Construction of curious minimal uniquely ergodic homeomorphisms on manifolds: the Denjoy--Rees technique}, \href{https://doi.org/10.1016/j.ansens.2007.01.001}{Ann. Sci. École Norm. Sup. (4) 40 (2007), 251--308}.
+\bibitem{brown} M. Brown, \emph{Some applications of an approximation theorem for inverse limits}, \href{https://doi.org/10.1090/S0002-9939-1960-0115157-4}{Proc. Amer. Math. Soc. 11 (1960), 478--483}.
+\bibitem{dai} X. Dai, W. Deng, Y. Shi, T. Wu and Y. Yang, \emph{The Borel complexity of conjugacy for minimal compact systems}, \href{https://arxiv.org/abs/2612.11836v1}{arXiv:2612.11836v1}, 2026.
+\bibitem{fh} A. Fathi and M. R. Herman, \emph{Existence de difféomorphismes minimaux}, \href{https://www.numdam.org/item/AST_1977__49__37_0/}{Astérisque 49 (1977), 37--59}.
+\bibitem{gw} S. Glasner and B. Weiss, \emph{On the construction of minimal skew products}, \href{https://doi.org/10.1007/BF02760611}{Israel J. Math. 34 (1979), 321--336}.
+\bibitem{kech} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{actions} A. S. Kechris, \emph{Global Aspects of Ergodic Group Actions}, Mathematical Surveys and Monographs 160, American Mathematical Society, 2010.
+\bibitem{mp} S. A. Morris and V. C. Peck, \emph{On the homeomorphic measure property}, \href{https://doi.org/10.4064/cm-49-1-5-10}{Colloq. Math. 49 (1984), 5--10}.
+\bibitem{fixed} Z. Nie, \emph{Universal conjugacy of minimal homeomorphisms on a fixed compact space}, \href{https://github.com/GhoulRabbit/minimal-conjugacy-fixed-compactum/tree/v1.0}{preprint, version 1.0}, 15 December 2026.
+\bibitem{op} J. C. Oxtoby and V. S. Prasad, \emph{Homeomorphic measures in the Hilbert cube}, \href{https://doi.org/10.2140/pjm.1978.77.483}{Pacific J. Math. 77 (1978), 483--497}.
+\bibitem{peng} B. Peng, \emph{An anti-classification theorem for minimal homeomorphisms on the torus}, \href{https://arxiv.org/abs/2512.24031v1}{arXiv:2512.24031v1}, 2025.
+\bibitem{rees} M. Rees, \emph{A minimal positive entropy homeomorphism of the 2-torus}, \href{https://doi.org/10.1112/jlms/s2-23.3.537}{J. London Math. Soc. (2) 23 (1981), 537--550}.
+\bibitem{sier} W. Sierpiński, \emph{Un théorème sur les continus}, \href{https://www.jstage.jst.go.jp/article/tmj1911/13/0/13_0_300/_article/-char/en}{Tôhoku Math. J. 13 (1918), 300--303}.
+\bibitem{vej} B. Vejnar, \emph{Classification complexity of chaotic systems}, \href{https://doi.org/10.1017/bsl.2026.10158}{Bull. Symbolic Logic (2026)}. See also \href{https://arxiv.org/abs/2401.16983v2}{arXiv:2401.16983v2}.
+\bibitem{wal} P. Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+\bibitem{ziel} J. Zielinski, \emph{The complexity of the homeomorphism relation between compact metric spaces}, \href{https://doi.org/10.1016/j.aim.2015.11.051}{Adv. Math. 291 (2016), 635--645}.
+\end{thebibliography}
+\end{document}
