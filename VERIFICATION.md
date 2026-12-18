@@ -13,4 +13,8 @@ The tests do not establish continuity, convergence of the inverse limits, ergodi
 
 ## Typesetting
 
-Compile [paper.tex](paper.tex) twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. A second build from the source in a separate directory produced the same 24-page PDF and the same extracted text. Both builds used SOURCE_DATE_EPOCH=1797351391 and FORCE_SOURCE_DATE=1. Other font and TeX installations can change the PDF bytes. The embedded fonts, 12-point body type, 19-point baseline spacing, 6-point paragraph spacing and order of the end sections were checked against the PDF.
+Compile [paper.tex](paper.tex) twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The current PDF has 24 A4 pages.
+
+### [Original build](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/ccb72c5db71a66bf932019de8402a7684149a8dd)
+
+A second build from the source in a separate directory produced the same 24-page PDF and the same extracted text. Both builds used SOURCE_DATE_EPOCH=1797351391 and FORCE_SOURCE_DATE=1. Other font and TeX installations can change the PDF bytes. The embedded fonts, 12-point body type, 19-point baseline spacing, 6-point paragraph spacing and order of the end sections were checked against the PDF.

@@ -56,4 +56,4 @@ Zirun Nie. Conjugacy of minimal homeomorphisms of the infinite-dimensional torus
 }
 ```
 
-PDF SHA-256 `755d578ac430a1681a48a2db0de1e7bfede091c007bc663e00ffa72b3a2c329e`
+PDF SHA-256 `70b2a4fc013400921b384ad7dc174ece5428ef8e916df6e39d24e4456104911c`
