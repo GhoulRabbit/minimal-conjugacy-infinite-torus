@@ -1,20 +1,29 @@
-# Verification for version 1.0
+# Verification of version 2.0
 
-The proofs are in [the paper](paper.pdf). The [test script](verify.py) uses exact integer and rational arithmetic for selected finite instances. Run **python verify.py** with Python 3.10 or later and assertions enabled. The standard library suffices. Two runs with Python 3.12.14 gave the same [recorded output](verification.txt).
+[Paper](paper.pdf) · [Source](paper.tex) · [Lean scope and commands](lean/README.md) · [Finite checks](verify.py)
 
-## What the checks exercise
+The proof is in the paper. Two independent checks address different parts of the argument.
 
-- The finite affine actions have cyclic witnesses to freeness and satisfy the permutation and translation identities on the sampled groups.
-- Dyadic rounding is consistent on the tested levels. The label checks also compare pushforwards on adjacent blocks.
-- Exact rational samples in dimensions through three test the inverse of the cylinder map, the bottom and side constraints and the fixed top face. Further checks cover the orientation correction and the scalar polygon with its collapsed interval.
-- The final test compares signed powers and visit indices on a finite sequence of return times. The unrestricted asymptotic argument appears in the proof.
+## Formal statements
 
-The tests do not establish continuity, convergence of the inverse limits, ergodicity, the Borel selection or the classification theorem. There is no Lean formalization in this version.
+The [Lean development](lean/Marked.lean) checks the deduction from the geometric data to the factor and conjugacy criteria for graphs, including the converse direction. It also verifies a criterion for arbitrary marks, contraction of point inverses under the stated hypotheses and the orbit time obstruction. The final equivalences assume the two systems, the return property and the regular and singular observations described in [Models.lean](lean/Marked/Models.lean). The torus construction itself, descriptive complexity and homotopy statements are outside this formalization.
 
-## Typesetting
+A clean build and axiom audit of 33 proof modules, one aggregate import and 186 named results are recorded in [lean/verification.txt](lean/verification.txt).
 
-Compile [paper.tex](paper.tex) twice with XeLaTeX, Times New Roman and TeX Gyre Termes Math. The current PDF has 24 A4 pages.
+## Finite checks
 
-### [Original build](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/ccb72c5db71a66bf932019de8402a7684149a8dd)
+Run `python verify.py` under Python 3.10 or later with assertions enabled. No third-party package is needed. Compare standard output with [verification.txt](verification.txt). Arithmetic uses integers and rational numbers.
 
-A second build from the source in a separate directory produced the same 24-page PDF and the same extracted text. Both builds used SOURCE_DATE_EPOCH=1797351391 and FORCE_SOURCE_DATE=1. Other font and TeX installations can change the PDF bytes. The embedded fonts, 12-point body type, 19-point baseline spacing, 6-point paragraph spacing and order of the end sections were checked against the PDF.
+| Argument | Check |
+| --- | --- |
+| Free affine actions and returns, §2 | For symmetric groups of degrees 2 through 4 check coset actions and witnesses for freeness. For ordered speed pairs check the prescribed phase identities, including opposite signs. |
+| Simplex projections and changes of coordinates, §§2–6 | Test independent dyadic rounding, two-block interpolation, radial cylinder maps including degenerate faces, determinant corrections, polygon gauges and regularization. |
+| Label maps and contraction, §9 | Enumerate Hall inequalities in small examples, match cells for a noninjective tent map, check independence of representatives and verify sampled contraction identities. |
+| Graph coding, §11 | Decode the four tags after all maps from a four-element set to a three-element set. The diffuse background is recorded separately. Test graph pairs with injections for vertex counts (3,3), (4,2) and (4,3). Test all uniformly distributed functions from the square of a three-element chain to the chain for both lattice operations. |
+| Large fibers, §12 | Recover inputs of finite cubes through dimension five from mixtures on disjoint pairs and check that each cube has constant image. |
+
+The graph check finds 2,352 induced embeddings in 14,208 trials. Dropping the complement would accept 4,146 further cases. These counts describe these exact finite lists. They have no probabilistic interpretation.
+
+## Rebuilding the PDF
+
+Compile `paper.tex` with XeLaTeX twice. The text face is Times New Roman and the mathematics uses TeX Gyre Termes Math. The supplied PDF has 34 pages. Its SHA-256 digest is `c7976b842f24fccb38e6b1d848d76c0a9a9106ffa68ed73005ffa82412fad3f3`. Font and TeX versions can change the bytes of a rebuild.

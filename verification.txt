@@ -8,8 +8,19 @@ Bottom or side constraints 12120
 Fixed top faces 4800
 Orientation corrections at swaps 64
 Rational rotation and interpolation identities 245
-Polygon radial boundaries 600
-Nonfixed interval motions 968
-Collapsed interval samples 25
-Power and visit-index comparisons 139968
-Surviving signed return comparisons 1296
+Polygon radial boundary cases 600
+Regularized vertical coordinates 3375
+Ordered speed pairs of both signs 900
+Prescribed phases at rescaled arguments 14400
+Hall inequalities enumerated for the small grids 552
+Matched cells for the noninjective tent map 261
+Quotient label comparisons 900
+Types of collapsed arc exhibited 2
+Fiber contraction evaluations 8100
+Tagged triples after pushforward, with collisions 20736
+Ordered graph and vertex-injection tests 14208
+Induced embeddings 2352
+False positives if the complement is omitted 4146
+Uniform scalar maps tested for lattice identities 1680
+Uniform lattice maps (both projections) 2
+Mixtures in constant-image cubes through dimension five 363
