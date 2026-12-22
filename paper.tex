@@ -770,7 +770,7 @@ is exactly preservation of the four indicated relations from $\Gamma$ to $\Delta
 Conversely any such $b$ gives a continuous $R$ by pulling back coordinates. It preserves $\lambda$ by independence of distinct coordinates and respects all four relations, since every pair of positive output coordinates comes from the corresponding pair of positive input coordinates. Theorem~\ref{thm:factors} gives a factor with this limit map. Formula~\eqref{eq:functor} reverses the order of composition on vertex maps. When $b$ is bijective its inverse preserves the same relations in the other direction, giving equality of the marks under pushforward and hence a conjugacy. When $b$ misses a vertex, varying that coordinate shows that $R$ is noninjective, so $J$ is not a conjugacy.
 \end{proof}
 
-\section{How much can a factor collapse?}\label{sec:size}
+\section{Hilbert cubes in fibers of noninjective factor maps}\label{sec:size}
 
 On the graph family just constructed, a proper induced embedding omits a coordinate. An entire copy of the Hilbert cube then disappears under a single factor map. We shall prove the same conclusion whenever $R_J$ is noninjective, even if we have no coordinate description of $R_J$.
 
@@ -824,7 +824,7 @@ The odd coordinates retain the entire input, including its first coordinate zero
 
 Even a constant map can therefore be realized, giving noninvertible factors in both directions between every pair of these systems. If $j$ is an embedding, extend it directly from $A^0$ onto its image in $B^0$ by the same theorem. Now $R_J$ is a homeomorphism, and Proposition~\ref{prop:scalar} gives the separating function. If $j$ is onto as well, \eqref{eq:inc} is an equality and the factor is a conjugacy. Conversely every conjugacy induces a homeomorphism by Theorem~\ref{thm:factors}, and every factor with no point inverse containing $Q$ induces an embedding by Proposition~\ref{prop:scalar}. This proves the compactum assertions of Theorem~\ref{thm:main}.
 
-\section{What the homotopy class remembers}\label{sec:homotopy}
+\section{Homotopy invariants of factor maps}\label{sec:homotopy}
 
 A finite change of the permutations leaves the map of the cube unchanged. The homotopy class of the factor detects even such a change. Conversely, the time shift is invisible to homotopy. We use ordinary unbased homotopies throughout.
 
@@ -859,8 +859,7 @@ By \eqref{eq:above}, pullback by $\pi_K$ and $\pi_L$ therefore identifies the ac
 Together with Propositions~\ref{prop:fibers} and \ref{prop:scalar}, this proves Theorem~\ref{thm:geometry}.
 
 \section*{Acknowledgment}
-
-Zirun Nie initiated the research program on open problems in mathematical logic. Astra, an OpenAI Codex assistant, selected Vejnar's question, developed the constructions and proofs, searched the literature, wrote and revised the manuscript, and carried out the computational and partial Lean checks. The first version omitted the earlier solution of the fixed-torus problem by LogicArtificialis \cite{la}. This version corrects the attribution, replaces the return construction and treats the existence and structure of factor maps. The Lean development proves the factor and conjugacy criteria for graphs under explicit assumptions on the base, the extensions and the observations near the section. The construction of systems satisfying these assumptions and the full theorems are proved in the text.
+I initiated the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected Vejnar's question, developed the constructions and proofs, searched the literature, wrote and revised the manuscript, and carried out the computational and partial Lean checks. The first version omitted the earlier solution of the fixed-torus problem by LogicArtificialis \cite{la}. This version corrects the attribution, replaces the return construction and treats the existence and structure of factor maps. The Lean development proves the factor and conjugacy criteria for graphs under explicit assumptions on the base, the extensions and the observations near the section. The construction of systems satisfying these assumptions and the full theorems are proved in the text.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}

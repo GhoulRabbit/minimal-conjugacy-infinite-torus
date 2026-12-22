@@ -57,4 +57,4 @@ Zirun Nie initiated the research program. Astra, an OpenAI Codex assistant, sele
 }
 ```
 
-PDF SHA-256 `c7976b842f24fccb38e6b1d848d76c0a9a9106ffa68ed73005ffa82412fad3f3`
+PDF SHA-256 `5811aa270fdc994914a6f4d805543e7625f69c71c29235479f9ec853cc081c1a`
