@@ -26,4 +26,4 @@ The graph check finds 2,352 induced embeddings in 14,208 trials. Dropping the co
 
 ## Rebuilding the PDF
 
-Compile `paper.tex` with XeLaTeX twice. The text face is Times New Roman and the mathematics uses TeX Gyre Termes Math. The supplied PDF has 34 pages. Its SHA-256 digest is `5811aa270fdc994914a6f4d805543e7625f69c71c29235479f9ec853cc081c1a`. Font and TeX versions can change the bytes of a rebuild.
+Compile `paper.tex` with XeLaTeX twice. The text face is Times New Roman and the mathematics uses TeX Gyre Termes Math. The supplied PDF has 34 pages. Its SHA-256 digest is `97e405be26feeec88d55c11ee8791787af8df18c6253b01e779026337037d915`. Font and TeX versions can change the bytes of a rebuild.

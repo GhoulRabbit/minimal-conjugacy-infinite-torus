@@ -28,6 +28,7 @@
 \widowpenalty=6500
 \clubpenalty=6500
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\hyphenation{assistant OpenAI Astra}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Conjugacy of minimal homeomorphisms\\ of the infinite-dimensional torus\par}
@@ -638,7 +639,7 @@ in any compatible metric on the target label space. To see this, apply the same 
 Take the closure of the correspondence $(\gamma_K(x),\gamma_L(\sigma x))$ for $x\in X_0$. It projects onto both compact spaces. Over any source point, its target base is prescribed. At a singular time $j$, the estimate just proved at the $j$th iterate gives the unique target label $\Phi(w_j)$. All remaining labels are prescribed by the target base. The closed correspondence is therefore the graph of a continuous surjection, which intertwines the dynamics by invariance. This proves sufficiency, since an arbitrary shift can now be restored.
 
 \medskip
-\noindent\emph{Which maps occur as limits?}
+\noindent\emph{Characterization of the limit maps.}
 For each $j$ divide each of the first $j$ coordinates into $2^j+1$ intervals of equal length, half open except at the final right endpoint. Assign interval number $i$, starting at zero, the grid coordinate $i2^{-j}$. This point belongs to its interval, since for $0\le i<2^j$
 \[
              \frac{i}{2^j+1}\le\frac{i}{2^j}<\frac{i+1}{2^j+1}
@@ -858,8 +859,11 @@ By \eqref{eq:above}, pullback by $\pi_K$ and $\pi_L$ therefore identifies the ac
 
 Together with Propositions~\ref{prop:fibers} and \ref{prop:scalar}, this proves Theorem~\ref{thm:geometry}.
 
+\section*{Scope of the Lean proofs}
+Under the stated hypotheses on the base systems, the extensions and the observations near the section, Lean verifies the factor and conjugacy criteria for nonzero powers of the systems associated with the graphs. The construction of systems satisfying these hypotheses and the Borel reductions are proved in the text.
+
 \section*{Acknowledgment}
-I initiated the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected Vejnar's question, developed the constructions and proofs, searched the literature, wrote and revised the manuscript, and carried out the computational and partial Lean checks. The first version omitted the earlier solution of the fixed-torus problem by LogicArtificialis \cite{la}. This version corrects the attribution, replaces the return construction and treats the existence and structure of factor maps. The Lean development proves the factor and conjugacy criteria for graphs under explicit assumptions on the base, the extensions and the observations near the section. The construction of systems satisfying these assumptions and the full theorems are proved in the text.
+I initiated the research program on open problems in mathematical logic. Astra, an AI assistant from OpenAI, selected Vejnar's question, developed the constructions and proofs, searched the literature, wrote and revised the manuscript, and carried out the computational and partial Lean checks. The first version omitted the earlier solution of the fixed-torus problem by LogicArtificialis \cite{la}. This version corrects the attribution, replaces the return construction and treats the existence and structure of factor maps.
 
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1bp}
