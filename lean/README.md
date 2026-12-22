@@ -18,7 +18,7 @@ The script can also use a prebuilt copy of that mathlib revision with `LEAN_PATH
 
 The script copies the sources into a fresh directory and compiles 33 modules and the aggregate import with warnings treated as errors. It checks the source list, rejects proof holes and local axioms, queries `#print axioms` for all 186 named theorems and lemmas, and accepts only the standard `propext`, `Classical.choice` and `Quot.sound` dependencies. See the [recorded output](verification.txt). The filenames and hashes there refer to source files, not to compiled objects.
 
-## Where to inspect the hypotheses
+## Hypotheses of the factor criterion
 
 [Models.lean](Marked/Models.lean) defines `Model`. In the notation of the paper, use the spaces Y_K and Y_L before transporting them to the torus. Take Ω to be the regular set X₀ in the common base. The labels are indexed by integers.
 
