@@ -20,7 +20,7 @@ theorem grid_uniform {r : Q → Q} (hr : Continuous r)
   intro ε he
   by_contra bad
   obtain ⟨φ,hφ,h⟩ := extraction_of_frequently_atTop (not_eventually.mp bad)
-  push_neg at h
+  push Not at h
   choose i hi using h
   obtain ⟨x,ψ,hψ,lim⟩ := CompactSpace.tendsto_subseq (fun n => g (φ n) (i n))
   have ht := test (φ ∘ ψ) (hφ.comp hψ) (fun n => i (ψ n)) x lim

@@ -10,7 +10,7 @@ namespace Marked.Cube
 noncomputable def leb : Measure I := Measure.comap Subtype.val (volume : Measure ℝ)
 
 lemma leb_val (s : Set I) : leb s = volume (Subtype.val '' s) :=
-  (MeasurableEmbedding.subtype_coe (s := I) measurableSet_Icc).comap_apply _ _
+  (MeasurableEmbedding.subtypeVal (s := I) measurableSet_Icc).comap_apply _ _
 
 instance probLeb : IsProbabilityMeasure leb := by
   constructor
@@ -51,13 +51,13 @@ lemma marginal (i : ℕ) {s : Set I} (hs : MeasurableSet s) :
   rw [e]
   change Measure.infinitePi (fun _ : ℕ => leb) _ = _
   rw [Measure.infinitePi_pi _ (fun _ _ => hs)]
-  simp [v]
+  simp
 
 lemma uniform_product : Uniform (productLaw : Measure Box) where
   strict i t := (marginal i (measurableSet_Iio (a := t))).trans (leb_lt t)
   weak i t := (marginal i (measurableSet_Iic (a := t))).trans (leb_le t)
 
-instance product_free : NoAtoms (productLaw : Measure Box) := by
+instance product_free : NullSingletonClass (productLaw : Measure Box) := by
   constructor
   intro x
   have m := marginal 0 (measurableSet_singleton (x 0))

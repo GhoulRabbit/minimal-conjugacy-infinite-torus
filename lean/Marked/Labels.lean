@@ -64,8 +64,11 @@ noncomputable def standardChart {b : ProbabilityMeasure Q → ℝ} (hc : Continu
     obtain ⟨⟨μ,u,v⟩,e⟩ := z.property
     exact ⟨μ,u,v,Subtype.ext e⟩
   same μ ν u s v t := by
-    rw [Subtype.mk.injEq]
-    exact raw_same nn vanish μ ν u s v t
+    constructor
+    · intro e
+      exact (raw_same nn vanish μ ν u s v t).mp (congrArg Subtype.val e)
+    · intro e
+      exact Subtype.ext ((raw_same nn vanish μ ν u s v t).mpr e)
 
 variable {P : Chart K D} {U : Chart L E} {r : Q → Q} {hr : Measurable r} {J : D → E}
 

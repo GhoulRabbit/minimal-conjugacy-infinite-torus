@@ -23,12 +23,12 @@ noncomputable def code (μ : ProbabilityMeasure Q) (a : Record Q) : Measure Q :=
 
 lemma total (μ : ProbabilityMeasure Q) (a : Record Q) : code μ a univ = 35 := by
   obtain ⟨i,t⟩ := a
-  fin_cases i <;> norm_num [code,atoms,Measure.add_apply,Measure.smul_apply,smul_eq_mul]
+  fin_cases i <;> norm_num [code,atoms,add_apply,smul_apply,smul_eq_mul]
 
 noncomputable def tag (μ : ProbabilityMeasure Q) (a : Record Q) : ProbabilityMeasure Q :=
   ⟨(35 : ℝ≥0∞)⁻¹ • code μ a, by
     constructor
-    rw [Measure.smul_apply,smul_eq_mul,total]
+    rw [smul_apply,smul_eq_mul,total]
     exact ENNReal.inv_mul_cancel (by norm_num) (by finiteness)⟩
 
 lemma push_tag {μ : ProbabilityMeasure Q}
@@ -36,8 +36,9 @@ lemma push_tag {μ : ProbabilityMeasure Q}
     push h.measurable (tag μ a) = tag μ (act r a) := by
   apply ProbabilityMeasure.toMeasure_injective
   change Measure.map r ((35 : ℝ≥0∞)⁻¹ • code μ a) = (35 : ℝ≥0∞)⁻¹ • code μ (act r a)
-  simp only [code,atoms,act,Measure.map_smul,Measure.map_add _ _ h.measurable,
-    Measure.map_dirac h.measurable,h.map_eq]
+  have hs (c : ℝ≥0∞) (ρ : Measure Q) := Measure.map_smul c (μ := ρ) h.measurable.aemeasurable
+  simp only [code,atoms,act,hs,Measure.map_add _ _ h.measurable,
+    Measure.map_dirac' h.measurable,h.map_eq]
 
 lemma code_eq {μ : ProbabilityMeasure Q} {a b : Record Q} (e : tag μ a = tag μ b) :
     code μ a = code μ b := by
@@ -48,16 +49,16 @@ lemma code_eq {μ : ProbabilityMeasure Q} {a b : Record Q} (e : tag μ a = tag �
     (by finiteness),one_smul] at k
   exact k
 
-lemma finite_mass (μ : ProbabilityMeasure Q) [NoAtoms (μ : Measure Q)]
+lemma finite_mass (μ : ProbabilityMeasure Q) [NullSingletonClass (μ : Measure Q)]
     (a : Record Q) {s : Set Q} (fs : s.Finite) (x : a.2.1 ∈ s)
     (y : a.2.2.1 ∈ s) (z : a.2.2.2 ∈ s) :
     code μ a s = ((a.1.val + 1 : ℕ) : ℝ≥0∞) * 7 := by
-  norm_num [code,atoms,Measure.add_apply,Measure.smul_apply,smul_eq_mul,
+  norm_num [code,atoms,add_apply,smul_apply,smul_eq_mul,
     fs.measure_zero,Measure.dirac_apply_of_mem x,Measure.dirac_apply_of_mem y,
     Measure.dirac_apply_of_mem z]
   ring
 
-lemma which {μ : ProbabilityMeasure Q} [NoAtoms (μ : Measure Q)]
+lemma which {μ : ProbabilityMeasure Q} [NullSingletonClass (μ : Measure Q)]
     {a b : Record Q} (e : code μ a = code μ b) : a.1 = b.1 := by
   let s : Set Q := {a.2.1,a.2.2.1,a.2.2.2,b.2.1,b.2.2.1,b.2.2.2}
   have fs : s.Finite := by
@@ -72,12 +73,12 @@ lemma which {μ : ProbabilityMeasure Q} [NoAtoms (μ : Measure Q)]
     (by finiteness)).mp h
   exact Fin.ext (Nat.add_right_cancel (Nat.cast_inj.mp e'))
 
-lemma singleton_eq {μ : ProbabilityMeasure Q} [NoAtoms (μ : Measure Q)]
+lemma singleton_eq {μ : ProbabilityMeasure Q} [NullSingletonClass (μ : Measure Q)]
     {i : Fin 4} {a b : Triple Q} (e : code μ (i,a) = code μ (i,b)) (x : Q) :
     atoms a {x} = atoms b {x} := by
   have h := congrArg (fun ν : Measure Q => ν {x}) e
   change code μ (i,a) {x} = code μ (i,b) {x} at h
-  simp only [code, Measure.add_apply, Measure.smul_apply, smul_eq_mul, measure_singleton,
+  simp only [code, add_apply, smul_apply, smul_eq_mul, measure_singleton,
     mul_zero, zero_add] at h
   exact (ENNReal.mul_right_inj (by exact_mod_cast Nat.succ_ne_zero i.val :
     ((i.val + 1 : ℕ) : ℝ≥0∞) ≠ 0) (ENNReal.natCast_ne_top _)).mp h
@@ -90,7 +91,7 @@ noncomputable def binary (a : Triple Q) (x : Q) : ℕ :=
 lemma digits [MeasurableSingletonClass Q] (a : Triple Q) (x : Q) :
     atoms a {x} = (binary a x : ℝ≥0∞) := by
   classical
-  simp only [atoms, Measure.add_apply, Measure.smul_apply,smul_eq_mul, binary,
+  simp only [atoms, add_apply, smul_apply,smul_eq_mul, binary,
     Measure.dirac_apply' _ (measurableSet_singleton x),indicator,mem_singleton_iff,
     Pi.one_apply,Nat.cast_add,Nat.cast_ite,Nat.cast_ofNat,Nat.cast_one,Nat.cast_zero]
   simp [mul_ite]
@@ -107,7 +108,7 @@ lemma decoder {a b : Triple Q} (h : ∀ x, binary a x = binary b x) : a = b := b
     (Prod.ext ((he _).2.1.mpr rfl) ((he _).2.2.mpr rfl))
 
 theorem recover [MeasurableSingletonClass Q] (μ : ProbabilityMeasure Q)
-    [NoAtoms (μ : Measure Q)] : Function.Injective (tag μ) := by
+    [NullSingletonClass (μ : Measure Q)] : Function.Injective (tag μ) := by
   rintro ⟨i,a⟩ ⟨j,b⟩ he
   have e := code_eq he
   have h : i = j := which e

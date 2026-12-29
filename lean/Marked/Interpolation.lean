@@ -10,7 +10,7 @@ variable {Q : Type*} [MeasurableSpace Q]
 noncomputable def mix (μ ν : ProbabilityMeasure Q) (t : I) : ProbabilityMeasure Q :=
   ⟨ENNReal.ofReal t • (ν : Measure Q) + ENNReal.ofReal (1 - (t : ℝ)) • (μ : Measure Q), by
     constructor
-    simp [Measure.add_apply,Measure.smul_apply,total_weights]⟩
+    simp [smul_apply,total_weights]⟩
 
 theorem mix_zero (μ ν : ProbabilityMeasure Q) : mix μ ν 0 = μ := by
   apply ProbabilityMeasure.toMeasure_injective
@@ -31,7 +31,7 @@ theorem push_mix {r : Q → Q} (hr : Measurable r) (μ ν : ProbabilityMeasure Q
   apply ProbabilityMeasure.toMeasure_injective
   change Measure.map r (ENNReal.ofReal t • (ν : Measure Q) +
     ENNReal.ofReal (1 - (t : ℝ)) • (μ : Measure Q)) = _
-  rw [Measure.map_add _ _ hr,Measure.map_smul,Measure.map_smul]
+  rw [Measure.map_add _ _ hr,Measure.map_smul _ hr.aemeasurable,Measure.map_smul _ hr.aemeasurable]
   rfl
 
 variable [TopologicalSpace Q] [OpensMeasurableSpace Q]
@@ -59,9 +59,9 @@ theorem mix_cont (ν : ProbabilityMeasure Q) :
   intro f
   simp only [mix_test]
   have h : Continuous (fun t : I × ProbabilityMeasure Q => (t.1 : ℝ)) :=
-    continuous_subtype_val.comp continuous_fst
+    continuous_subtypeVal.comp continuous_fst
   exact ((h.mul continuous_const).add ((continuous_const.sub h).mul
-    ((ProbabilityMeasure.continuous_integral_boundedContinuousFunction f).comp
+    ((ProbabilityMeasure.continuous_integral f).comp
       continuous_snd))).tendsto w
 
 noncomputable def slide (v w t : I) : I :=

@@ -37,10 +37,10 @@ theorem extends_dense (da : DenseRange a) (db : DenseRange b)
   let C := correspondence a b
   let p : C → X := fun z => z.val.1
   let q : C → Y := fun z => z.val.2
-  haveI : CompactSpace C := isCompact_iff_compactSpace.mp
+  have : CompactSpace C := isCompact_iff_compactSpace.mp
     (isClosed_closure (s := range (fun i => (a i,b i)))).isCompact
-  have cp : Continuous p := continuous_fst.comp continuous_subtype_val
-  have cq : Continuous q := continuous_snd.comp continuous_subtype_val
+  have cp : Continuous p := continuous_fst.comp continuous_subtypeVal
+  have cq : Continuous q := continuous_snd.comp continuous_subtypeVal
   have z (i : I) : (a i,b i) ∈ C := subset_closure ⟨i,rfl⟩
   have sp : Function.Surjective p := by
     intro x

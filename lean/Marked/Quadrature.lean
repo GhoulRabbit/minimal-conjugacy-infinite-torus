@@ -17,7 +17,7 @@ noncomputable def cellWeights (P : Cells base W) (μ : ProbabilityMeasure Q) : W
   nonneg _ := measureReal_nonneg
   total := by
     rw [← measureReal_biUnion_finset (P.disjoint.subset (subset_univ _))
-      (fun i _ => P.measurable i), union_cells, measureReal_univ_eq_one]
+      (fun i _ => P.measurable i), union_cells, measureReal_def, measure_univ, ENNReal.toReal_one]
 
 theorem cell_uniform [Nonempty W] {μ : ProbabilityMeasure Q} (P : Cells (μ : Measure Q) W) :
     cellWeights P μ = uniformWeights W := by
@@ -43,12 +43,12 @@ theorem cell_estimate (P : Cells base W) (μ : ProbabilityMeasure Q)
     fun i _ => (integrable_const _).indicator (P.measurable i)
   have e : (∑ i, (cellWeights P μ).w i * f (g i)) =
       ∫ x, ∑ i, h i x ∂(μ : Measure Q) := by
-    rw [integral_finset_sum _ hi]
+    rw [integral_finsetSum _ hi]
     refine Finset.sum_congr rfl fun i _ => ?_
     unfold h
     rw [integral_indicator (P.measurable i),setIntegral_const]
     rfl
-  rw [e,dist_eq_norm,← integral_sub (integrable_finset_sum _ hi) (f.integrable _)]
+  rw [e,dist_eq_norm,← integral_sub (integrable_finsetSum _ hi) (f.integrable _)]
   have bound : ∀ x, ‖(∑ i, h i x) - f x‖ ≤ ε := by
     intro x
     obtain ⟨i,xi⟩ := P.cover x
@@ -58,10 +58,10 @@ theorem cell_estimate (P : Cells base W) (μ : ProbabilityMeasure Q)
       exact (osc _ _ xi).le
     · intro j _ ji
       unfold h
-      apply Set.indicator_of_not_mem
+      apply Set.indicator_of_notMem
       exact fun xj => ji (P.disjoint.elim (mem_univ _) (mem_univ _)
         (not_disjoint_iff.mpr ⟨x,xj,xi⟩))
-  simpa only [measureReal_univ_eq_one,mul_one] using
+  simpa only [measureReal_def, measure_univ, ENNReal.toReal_one,mul_one] using
     norm_integral_le_of_norm_le_const (μ := (μ : Measure Q))
       (f := fun x => (∑ i, h i x) - f x) (Eventually.of_forall bound)
 

@@ -45,13 +45,13 @@ theorem negate_times (h : Intertwines A p B q J) :
 theorem multiply_times (h : Intertwines A p B q J) (n : ℤ) :
     Intertwines A (p*n) B (q*n) J := by
   induction n using Int.induction_on with
-  | hz =>
+  | zero =>
     intro x
     rw [mul_zero, mul_zero, A.zero, B.zero]
-  | hp i ih =>
+  | succ i ih =>
     intro x
     rw [mul_add, mul_add, mul_one, mul_one, A.add, B.add, ih, h]
-  | hn i ih =>
+  | pred i ih =>
     intro x
     rw [mul_sub, mul_sub, mul_one, mul_one, sub_eq_add_neg, sub_eq_add_neg,
       A.add, B.add, ih, negate_times h]

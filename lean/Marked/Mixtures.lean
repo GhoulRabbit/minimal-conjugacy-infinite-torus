@@ -11,12 +11,14 @@ variable {Q : Type*} [MeasurableSpace Q]
 noncomputable def pointMass (x : Q) : ProbabilityMeasure Q := ⟨Measure.dirac x, inferInstance⟩
 
 noncomputable def push {r : Q → Q} (hr : Measurable r) (μ : ProbabilityMeasure Q) :
-    ProbabilityMeasure Q := μ.map hr.aemeasurable
+    ProbabilityMeasure Q := ⟨(μ : Measure Q).map r, by
+      constructor
+      rw [Measure.map_apply hr MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
 
 theorem push_point {r : Q → Q} (hr : Measurable r) (x : Q) :
     push hr (pointMass x) = pointMass (r x) := by
   apply ProbabilityMeasure.toMeasure_injective
-  exact Measure.map_dirac hr x
+  exact Measure.map_dirac' hr x
 
 theorem point_inj [MeasurableSingletonClass Q] :
     Function.Injective (pointMass (Q := Q)) := by
@@ -49,11 +51,11 @@ theorem total_weights (t : I) :
 noncomputable def blend (x y : Q) (t : I) : ProbabilityMeasure Q :=
   ⟨ENNReal.ofReal t • Measure.dirac x + ENNReal.ofReal (1 - (t : ℝ)) • Measure.dirac y, by
     constructor
-    simp [Measure.add_apply,Measure.smul_apply,total_weights]⟩
+    simp [total_weights]⟩
 
 theorem blend_value [MeasurableSingletonClass Q] {x y : Q} (ne : x ≠ y) (t : I) :
     (blend x y t : Measure Q) {x} = ENNReal.ofReal t := by
-  simp [blend,Measure.add_apply,Measure.smul_apply,Measure.dirac_apply',ne.symm]
+  simp [blend,Measure.dirac_apply',ne.symm]
 
 theorem blend_inj [MeasurableSingletonClass Q] {x y : Q} (ne : x ≠ y) :
     Function.Injective (blend x y) := by
@@ -69,8 +71,8 @@ theorem push_blend {r : Q → Q} (hr : Measurable r) {x y : Q} (same : r x = r y
   apply ProbabilityMeasure.toMeasure_injective
   change Measure.map r (ENNReal.ofReal t • Measure.dirac x +
     ENNReal.ofReal (1 - (t : ℝ)) • Measure.dirac y) = Measure.dirac (r y)
-  rw [Measure.map_add _ _ hr,Measure.map_smul,Measure.map_smul, Measure.map_dirac hr,
-    Measure.map_dirac hr,same,← add_smul,total_weights,one_smul]
+  rw [Measure.map_add _ _ hr,Measure.map_smul _ hr.aemeasurable,Measure.map_smul _ hr.aemeasurable, Measure.map_dirac' hr,
+    Measure.map_dirac' hr,same,← add_smul,total_weights,one_smul]
 
 variable [TopologicalSpace Q] [OpensMeasurableSpace Q] [MeasurableSingletonClass Q]
 
@@ -100,7 +102,7 @@ theorem blend_cont (x y : Q) : Continuous (blend x y) := by
   apply ProbabilityMeasure.tendsto_iff_forall_integral_tendsto.mpr
   intro g
   simp only [blend_integral]
-  exact ((continuous_subtype_val.mul continuous_const).add
-    ((continuous_const.sub continuous_subtype_val).mul continuous_const)).tendsto t
+  exact ((continuous_subtypeVal.mul continuous_const).add
+    ((continuous_const.sub continuous_subtypeVal).mul continuous_const)).tendsto t
 
 end Marked

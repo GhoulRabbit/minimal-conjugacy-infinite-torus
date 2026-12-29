@@ -71,7 +71,7 @@ theorem contracts_label [CompactSpace (ProbabilityMeasure Q)] [T2Space D]
   obtain ⟨ν,b,w,rfl⟩ := P.full z
   obtain ⟨H,cH,hH⟩ := moving_labels P ν w
   refine ⟨fun x => H (x.1,x.2.val),cH.comp (continuous_fst.prodMk
-    (continuous_subtype_val.comp continuous_snd)),?_,?_,?_,?_⟩
+    (continuous_subtypeVal.comp continuous_snd)),?_,?_,?_,?_⟩
   · rintro t ⟨x,hx⟩
     obtain ⟨μ,u,v,rfl⟩ := P.full x
     rw [h _ _ _,h _ _ _] at hx

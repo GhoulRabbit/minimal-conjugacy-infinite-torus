@@ -1,0 +1,1282 @@
+{
+  "auditImports": [
+    "Marked.lean"
+  ],
+  "axiomChanges": {},
+  "axioms": {
+    "Marked.Cube.admissible_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.admissible_of_induced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.chart_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.coordinate_pullback": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.embedding_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.from_clique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.front_lim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.front_succ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_conjugacy_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_factor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_mark_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_read_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_realization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.graph_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.induced_comp": [],
+    "Marked.Cube.induced_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.induced_inverse": [
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Marked.Cube.iso_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.iso_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.leb_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.leb_lt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.leb_val": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.maps_records": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.marginal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.monotone_of_meets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.one_coordinate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.preserves_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_embedding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_injective_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_lattice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.pull_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.ray_top": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.recover_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.reverse_composition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.same_graph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.scalar_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.tag_criterion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.two_clique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Cube.uniform_product": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.code_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.decoder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.digits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.finite_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.push_tag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.singleton_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.Tag.which": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.above_tracks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.all_steps": [
+      "propext"
+    ],
+    "Marked.atomic_approximation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.atomic_convergence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.atomic_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.base_eq_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.base_rigidity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.blend_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.blend_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.blend_integral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.blend_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.carries_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.carries_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.cell_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.cell_samples": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.cell_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.cells_dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.chart_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.chart_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.collapsed_not_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.common_sequence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.commute_times": [
+      "propext"
+    ],
+    "Marked.compare_patch": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.constant_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.contracts_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.descend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.double_approx": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.early_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.escapes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.exact_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.extends_dense": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.factor_structure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.find_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.first_arc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.fixed_scalars": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.follows_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.full_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.genuine_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.graph_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_preserves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_subsequence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_transport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.grid_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.hits_everywhere": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.into_of_multiplier": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.inverse_conjugacy": [
+      "Quot.sound"
+    ],
+    "Marked.inverse_times": [
+      "propext"
+    ],
+    "Marked.join_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.label_alternative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.label_of_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.late_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.lift_arc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.lift_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.lift_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.limit_of_reads": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.lone_along": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.map_continuous": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.maps_dirac": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.maps_marks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.marked_dirac": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.match_cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.mix_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.mix_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.mix_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.mix_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.mix_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.model_factor_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.model_necessary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.model_sufficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.moved_mark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.moving_labels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.multiply_times": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.negate_times": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.nonzero_time": [
+      "Quot.sound"
+    ],
+    "Marked.on_regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.one_atomic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.onto_of_conjugacy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.onto_of_flip": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.onto_time": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.orbit_flip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.orbit_of_divisor": [
+      "propext"
+    ],
+    "Marked.orbit_rigidity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.orbit_time": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.partition_constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.partition_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.patch_inj": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.permutation_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.point_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.point_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_bij_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_bij_surj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_blend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.push_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.radius_experiment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.raw_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.raw_same": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.read_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.read_points": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.reads_of_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.realize_permutations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.realizes_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.reflected_base": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.same_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.second_arc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.section_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.sharp_marks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.shell_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.shift_injective": [
+      "propext"
+    ],
+    "Marked.slice_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.slice_embedding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.slide_cont": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.slide_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.slide_self": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.slide_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.stages": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.stages_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.stages_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.survives": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.total_weights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.transport_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.trivial_contract": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.uniform_reindex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.union_cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.union_measure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.unique_above": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Marked.visit_limit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Marked/Lattice.lean",
+      "sha256": "d866290bab0f698a94aeb6a952e40b6f32ca29e7dbb8db31d323af7c8c377bc8",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Marked/Matching.lean",
+      "sha256": "4b27c0b0bef7de1d5683dc0b0570b70ba60aaaeaef8b7b9f22a367c87b45b1cc",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Marked/Mixtures.lean",
+      "sha256": "b17e841bd6f4fe44aa1b24813feb8a2419b260dc7654758fcc4c569db43739be",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Marked/Partition.lean",
+      "sha256": "0937ee7e0e172a3a2dd7adb479bd6552d45ccbc06c1ec9cff1d584e0329522d3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Lattice.lean"
+      ],
+      "path": "Marked/Coordinates.lean",
+      "sha256": "a9c5cebaafe71eaa69100560b46207450433a1256acc196d17e121cf63a8658f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Matching.lean"
+      ],
+      "path": "Marked/Grid.lean",
+      "sha256": "c483ff355c779025a428d10f1c68395166036282c1fa04037623abe80eeca333",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Mixtures.lean"
+      ],
+      "path": "Marked/Interpolation.lean",
+      "sha256": "486188209f24e714fcbf758e1ed64ee02ff3f51fac22a3a6eb086d0866463a5f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Mixtures.lean"
+      ],
+      "path": "Marked/Labels.lean",
+      "sha256": "a4b59304a00693393b021fb7158039dd9190e7abf9b2b6b46571926c60ee4c81",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Mixtures.lean"
+      ],
+      "path": "Marked/Tags.lean",
+      "sha256": "28bd05b26f8aee7b8a413affa3060e85cd593d2b1fd410ea4aba25816969c744",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Partition.lean"
+      ],
+      "path": "Marked/Orbits.lean",
+      "sha256": "840c26258720f5d3a59f7c206af12ad55faa25792b1de695aeec851cd634740f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Coordinates.lean"
+      ],
+      "path": "Marked/Clique.lean",
+      "sha256": "943c6b07eab273a4e4bbe780f3bd4be1445da9e43cd3526d742c866460b5b77c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Coordinates.lean"
+      ],
+      "path": "Marked/Lebesgue.lean",
+      "sha256": "03958fd5601db09f86739db746777327159286fbaaa49243097b7fdcec7990cd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Grid.lean",
+        "Marked/Mixtures.lean"
+      ],
+      "path": "Marked/Samples.lean",
+      "sha256": "bad40fada581928e01994e289ccf54217680c58e43b1cdb327421d549553459b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Labels.lean"
+      ],
+      "path": "Marked/Arcs.lean",
+      "sha256": "08beabee4c67ca20a8fca7f3d83ceeaed4f8352059308fa4263e03c6fdbf2122",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Grid.lean",
+        "Marked/Labels.lean"
+      ],
+      "path": "Marked/Extract.lean",
+      "sha256": "2378025b79983aafc1607b4e027bc840188f49ad75c1dc265a9a249531d9b473",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Orbits.lean"
+      ],
+      "path": "Marked/Recording.lean",
+      "sha256": "261a5367974f1d15cbe662b58659513c8a3de3ed89cf1eba3d902a629124731c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Clique.lean",
+        "Marked/Labels.lean",
+        "Marked/Tags.lean"
+      ],
+      "path": "Marked/GraphMarks.lean",
+      "sha256": "100e4d7154ccffeb3f855ae48312bc5e8c034cc53ef414b8697444fc8ee81260",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Samples.lean"
+      ],
+      "path": "Marked/Quadrature.lean",
+      "sha256": "1f9784cc4468d6acb1ca9e9e76eda045181750c2167f2c5a60fa8348d23b58fe",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Recording.lean"
+      ],
+      "path": "Marked/Factors.lean",
+      "sha256": "59c878709b5f1fa4351c1c46799b806f0774af57fd5e1cb5d2eb2962b99bf41f",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Quadrature.lean"
+      ],
+      "path": "Marked/Atomic.lean",
+      "sha256": "faadf3832f79dfe3c14fd8fb34beb28459ff0d760eca3cb5501a87008dced5a5",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Factors.lean"
+      ],
+      "path": "Marked/Section.lean",
+      "sha256": "115da41e2b3c065466fabb5be37eef50867f5d8d731cecb63b3c350edac890f9",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Atomic.lean",
+        "Marked/Extract.lean"
+      ],
+      "path": "Marked/Readings.lean",
+      "sha256": "6f6d13a6a0bfb2aaaf2650b5d3098b057e5e5d54fc284fdf2a466e0aadea3139",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Section.lean"
+      ],
+      "path": "Marked/OrbitRigidity.lean",
+      "sha256": "69e0ea1fd7281aa81c434792fd8118524ead1e150c3eacfdabd8d89f8d5c0cdb",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Interpolation.lean",
+        "Marked/Readings.lean"
+      ],
+      "path": "Marked/Contraction.lean",
+      "sha256": "8c37e391df444a13a9e6bede814241b52c049c399b6989012810e51c321b47f4",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Contraction.lean",
+        "Marked/Recording.lean"
+      ],
+      "path": "Marked/Closure.lean",
+      "sha256": "0eababb6e786da83f5795a31349bd7803331cf7a94f6b9079634d6a68cdc6a24",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Arcs.lean",
+        "Marked/Contraction.lean",
+        "Marked/OrbitRigidity.lean"
+      ],
+      "path": "Marked/Patches.lean",
+      "sha256": "45a4a6d785e1fac865d8368923e5dad5fd388d2b4452c06bfe4af67f40b9a4ed",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Patches.lean"
+      ],
+      "path": "Marked/Structure.lean",
+      "sha256": "3ee2b447e5efe8efddfde63e2efa4ba513c0469ed1e53385a8bff07ff8060c4e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/GraphMarks.lean",
+        "Marked/Lebesgue.lean",
+        "Marked/Structure.lean"
+      ],
+      "path": "Marked/Embedding.lean",
+      "sha256": "280ac8c9e1fedd1e71ea119bd93b17b2ec8ce31195bc6396c0b6d7c57a06ae1e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Structure.lean"
+      ],
+      "path": "Marked/Shells.lean",
+      "sha256": "05136bf5649ab167495ab4b3b9b91c75132cadb0b247d986b3a4c4b0cbfbc8aa",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Closure.lean",
+        "Marked/Shells.lean"
+      ],
+      "path": "Marked/Lift.lean",
+      "sha256": "9ec6e6e4e49c4381e6a13e3d13677e29d15c177fc0198659bdbef978654ddfe7",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Lift.lean",
+        "Marked/Structure.lean"
+      ],
+      "path": "Marked/Radius.lean",
+      "sha256": "4cf943cd44f282ca4826ce0eb7779856025fba43b6606526542dd52e640d5e8a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Radius.lean"
+      ],
+      "path": "Marked/Models.lean",
+      "sha256": "c952779d4dc79eaa5465981a117b1875aefe4d1dcb3294bc5b90ff690edfb086",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Embedding.lean",
+        "Marked/Models.lean"
+      ],
+      "path": "Marked/GraphFactors.lean",
+      "sha256": "00d78ada6197cf3e8fb31631da63e133f49fe23e97eeb8ff8ddf221e9c0655ba",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Marked/Arcs.lean",
+        "Marked/Atomic.lean",
+        "Marked/Clique.lean",
+        "Marked/Closure.lean",
+        "Marked/Contraction.lean",
+        "Marked/Coordinates.lean",
+        "Marked/Embedding.lean",
+        "Marked/Extract.lean",
+        "Marked/Factors.lean",
+        "Marked/GraphFactors.lean",
+        "Marked/GraphMarks.lean",
+        "Marked/Grid.lean",
+        "Marked/Interpolation.lean",
+        "Marked/Labels.lean",
+        "Marked/Lattice.lean",
+        "Marked/Lebesgue.lean",
+        "Marked/Lift.lean",
+        "Marked/Matching.lean",
+        "Marked/Mixtures.lean",
+        "Marked/Models.lean",
+        "Marked/OrbitRigidity.lean",
+        "Marked/Orbits.lean",
+        "Marked/Partition.lean",
+        "Marked/Patches.lean",
+        "Marked/Quadrature.lean",
+        "Marked/Radius.lean",
+        "Marked/Readings.lean",
+        "Marked/Recording.lean",
+        "Marked/Samples.lean",
+        "Marked/Section.lean",
+        "Marked/Shells.lean",
+        "Marked/Structure.lean",
+        "Marked/Tags.lean"
+      ],
+      "path": "Marked.lean",
+      "sha256": "5bbda6913d2ad7c01ae4c4ff6322e0c76c9115f8c1aa405b5b9c6e4b4bdc7854",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "2.0",
+  "previousCommit": "89674071102db76c27b2a2b5d53bfd3994e8b098",
+  "priorAxiomCount": 186,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 34,
+  "warningCount": 0
+}

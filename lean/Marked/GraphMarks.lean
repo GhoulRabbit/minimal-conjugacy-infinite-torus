@@ -12,7 +12,7 @@ def valid (g : Graph) : Set (Record Box) :=
        else a.2.1 = a.2.2.1 ∧ a.2.1 = a.2.2.2 ∧
          a.2.1 ∈ clique (if a.1.val = 2 then g else g.comp)}
 
-def graphMark (μ : ProbabilityMeasure Box) (g : Graph) : Set (ProbabilityMeasure Box) :=
+noncomputable def graphMark (μ : ProbabilityMeasure Box) (g : Graph) : Set (ProbabilityMeasure Box) :=
   tag μ '' valid g
 
 variable {r : Box → Box} {μ : ProbabilityMeasure Box} {g d : Graph}
@@ -45,7 +45,7 @@ lemma maps_records :
     · change x = y ∧ x = z ∧ x ∈ clique g.comp at h
       exact ⟨congrArg r h.1,congrArg r h.2.1,hn h.2.2⟩
 
-variable [NoAtoms (μ : Measure Box)]
+variable [NullSingletonClass (μ : Measure Box)]
 
 theorem tag_criterion (pr : MeasurePreserving r (μ : Measure Box) (μ : Measure Box)) :
     MapsTo (push pr.measurable) (graphMark μ g) (graphMark μ d) ↔ PreservesGraphs g d r := by
@@ -71,7 +71,7 @@ theorem graph_recovery (u : Uniform (μ : Measure Box))
     rw [h]
     exact (induced_iff e.1).mpr e
 
-theorem graph_mark_inj (μ : ProbabilityMeasure Box) [NoAtoms (μ : Measure Box)] :
+theorem graph_mark_inj (μ : ProbabilityMeasure Box) [NullSingletonClass (μ : Measure Box)] :
     Function.Injective (graphMark μ) := by
   intro g d he
   apply same_graph

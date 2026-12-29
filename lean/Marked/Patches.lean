@@ -65,7 +65,7 @@ theorem lift_contraction (V : Patch R f E x)
   let a : {y : X // f y = f x} → {z : D // V.map z = V.map (R.label V.time x)} :=
     fun y => ⟨R.label V.time y.val,compare_patch V (single _ y.property) y.property⟩
   have ca : Continuous a :=
-    ((R.label_cont V.time).comp continuous_subtype_val).subtype_mk _
+    ((R.label_cont V.time).comp continuous_subtypeVal).subtype_mk _
   refine ⟨fun w => V.put (H (w.1, a w.2)),
     V.cont.comp (cH.comp (continuous_fst.prodMk (ca.comp continuous_snd))),?_,?_,?_,?_⟩
   · intro t y

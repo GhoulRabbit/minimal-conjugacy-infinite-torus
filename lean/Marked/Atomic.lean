@@ -11,8 +11,8 @@ variable {W Q : Type*} [Fintype W] [MeasurableSpace Q]
 noncomputable def atomic (g : W → Q) (a : Weights W) : ProbabilityMeasure Q :=
   ⟨∑ i, ENNReal.ofReal (a.w i) • Measure.dirac (g i), by
     constructor
-    rw [Measure.finset_sum_apply]
-    simp only [Measure.smul_apply,measure_univ,smul_eq_mul,mul_one]
+    rw [sum_apply]
+    simp only [smul_apply,measure_univ,smul_eq_mul,mul_one]
     rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ => a.nonneg i),a.total,ENNReal.ofReal_one]⟩
 
 noncomputable def oneWeight (i : W) : Weights W := by
@@ -36,7 +36,7 @@ theorem atomic_test (g : W → Q) (a : Weights W) (f : BoundedContinuousFunction
   have hi : ∀ i ∈ Finset.univ, Integrable f (m i) :=
     fun i _ => (f.integrable _).smul_measure ENNReal.ofReal_ne_top
   change (∫ x, f x ∂∑ i, m i) = _
-  rw [integral_finset_sum_measure hi]
+  rw [integral_finsetSum_measure hi]
   refine Finset.sum_congr rfl fun i _ => ?_
   unfold m
   rw [integral_smul_measure,integral_dirac,ENNReal.toReal_ofReal (a.nonneg i),smul_eq_mul]

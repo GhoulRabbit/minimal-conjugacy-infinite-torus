@@ -24,7 +24,7 @@ lemma front_succ (n : ℕ) : front (n+1) = front n ⊔ ray n := by
   by_cases h : j = n
   · subst j
     simp [front,ray]
-  · simp only [front, ray, Pi.sup_apply, if_neg h, sup_bot_eq, Nat.lt_succ_iff]
+  · simp only [front, ray, Pi.sup_apply, ite_eq_right h, sup_bot_eq, Nat.lt_succ_iff]
     simp only [le_iff_lt_or_eq, or_iff_left h]
 
 variable {f : Box → I}

@@ -6,7 +6,7 @@ open Set MeasureTheory
 
 namespace Marked.Cube
 
-abbrev Mark (g : Graph) := graphMark productLaw g
+noncomputable abbrev Mark (g : Graph) := graphMark productLaw g
 
 def Admissible (g d : Graph) (r : Box → Box) : Prop :=
   Continuous r ∧ Function.Surjective r ∧
@@ -76,9 +76,10 @@ variable {A : ℕ → Type*} [∀ j, Fintype (A j)] [∀ j, Nonempty (A j)]
 
 /-- The continuous label test at exact radii is equivalent to induced
 embeddability, for any system of sufficiently fine equal-mass cells. -/
-theorem graph_read_iff [CompactSpace (ProbabilityMeasure Box)]
+theorem graph_read_iff {hBox : CompactSpace (ProbabilityMeasure Box)}
     (mesh : SmallCells C loc) (P : Chart (Mark g) D) (U : Chart (Mark d) E) :
     (∃ s J, Continuous J ∧ Reads P U J loc s) ↔ ∃ b, Induced d g b := by
+  let : CompactSpace (ProbabilityMeasure Box) := hBox
   rw [← embedding_iff]
   constructor
   · rintro ⟨s,h⟩

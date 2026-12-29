@@ -32,9 +32,9 @@ theorem all_steps (h : ∀ x, f (S.act p x) = T.act q (f x)) :
     rw [← h, ← S.add, ← T.add, add_neg_cancel, add_neg_cancel, S.zero, T.zero]
   intro x n
   induction n using Int.induction_on generalizing x with
-  | hz => rw [mul_zero, mul_zero, S.zero, T.zero]
-  | hp i ih => rw [mul_add, mul_add, mul_one, mul_one, S.add, T.add, ih, h]
-  | hn i ih =>
+  | zero => rw [mul_zero, mul_zero, S.zero, T.zero]
+  | succ i ih => rw [mul_add, mul_add, mul_one, mul_one, S.add, T.add, ih, h]
+  | pred i ih =>
     rw [mul_sub, mul_sub, mul_one, mul_one, sub_eq_add_neg, sub_eq_add_neg,
       S.add, T.add, ih, inv]
 

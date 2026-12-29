@@ -45,7 +45,7 @@ theorem match_cells [Fintype W] (P : Cells μ W) (hr : MeasurePreserving r μ μ
         ⟨i,hi,Finset.mem_filter.mpr ⟨Finset.mem_univ _, x,xi,xj⟩⟩,xj⟩
     have h := measure_mono (μ := μ) hs
     rw [hr.measure_preimage hm.nullMeasurableSet,union_measure,union_measure,
-      ENNReal.mul_le_mul_right P.positive P.bounded] at h
+      ENNReal.mul_le_mul_iff_left P.positive P.bounded] at h
     exact Nat.cast_le.mp h
   obtain ⟨f,hf,ht⟩ := (Finset.all_card_le_biUnion_card_iff_existsInjective' t).mp hall
   exact ⟨Equiv.ofBijective f ⟨hf,Finite.surjective_of_injective hf⟩,

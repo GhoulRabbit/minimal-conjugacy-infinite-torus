@@ -4,19 +4,23 @@ The two main Lean statements are [`Marked.Cube.graph_factor_iff` and `Marked.Cub
 
 The statements are conditional. They do not assert the existence of the torus models. In particular the Borel reductions and their completeness are results of the [paper](../paper.pdf), not theorems of this library.
 
-## Rebuild
+## Lean 4.37.1
 
-Use Lean 4.19.0, mathlib at `c44e0c8ee63ca166450922a373c7409c5d26b00b`, and Python 3.10 or newer. From this directory with elan and Lake installed run
+34 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+All 186 axiom sets agree with the Lean 4.19.0 record.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --report rebuilt.txt
+python verify-4.37.1.py
 ```
 
-The script can also use a prebuilt copy of that mathlib revision with `LEAN_PATH` set to the object directories of mathlib and its dependencies and `--lean` set to the matching executable. The recorded run used this second route. The script checks the pin in the configuration. For a prebuilt library the caller must check its revision separately.
-
-The script copies the sources into a fresh directory and compiles 33 modules and the aggregate import with warnings treated as errors. It checks the source list, rejects proof holes and local axioms, queries `#print axioms` for all 186 named theorems and lemmas, and accepts only the standard `propext`, `Classical.choice` and `Quot.sound` dependencies. See the [recorded output](verification.txt). The filenames and hashes there refer to source files, not to compiled objects.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/89674071102db76c27b2a2b5d53bfd3994e8b098).
 
 ## Hypotheses of the factor criterion
 

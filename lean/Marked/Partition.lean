@@ -20,12 +20,12 @@ theorem partition_real (F : ι → Set ℝ) (closed : ∀ i, IsClosed (F i))
   have hi : ∀ i, IsOpen (F i) := by
     have hnone : ¬R.Nonempty := by
       intro hr
-      letI : Nonempty R := hr.to_subtype
-      letI : CompleteSpace R := hR.completeSpace_coe
+      let : Nonempty R := hr.to_subtype
+      let : CompleteSpace R := hR.completeSpace_coe
       let A : ι → Set R := fun i => Subtype.val ⁻¹' F i
       have cov : ⋃ i, A i = univ := eq_univ_of_forall fun z => mem_iUnion.mpr (cover z.val)
       obtain ⟨i, x, hx⟩ := nonempty_interior_of_iUnion_of_closed
-        (fun i => (closed i).preimage continuous_subtype_val) cov
+        (fun i => (closed i).preimage continuous_subtypeVal) cov
       have hxF : x.val ∈ F i := show x ∈ A i from interior_subset hx
       obtain ⟨U, op, hu⟩ := isOpen_induced_iff.mp
         (show IsOpen (interior (A i)) from isOpen_interior)

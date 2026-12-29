@@ -6,6 +6,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0 · 19 December 
 
 **Attribution correction.** Version 1 omitted the earlier solution of [Benjamin Vejnar’s Question 1.2](https://arxiv.org/pdf/2401.16983v2#page=3) on the complexity of conjugacy. LogicArtificialis proved the universal orbit degree for the infinite torus in [ModernMath, Theorem G01J](https://modernmath.com/latex/sec-fixed-torus-conjugacy.html). The [proof](https://github.com/eulogica/modernmath/blob/52fc97dde73e974104fe5993ae1eca0ee5bdb6ff/latex/entries/37-dynamical-systems/31-fixed-infinite-torus-conjugacy.tex) was public on 11 December 2026, before [version 1](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/v1.0) was posted on 15 December UTC (16 December in Beijing). Version 2 corrects that omission. It replaces the return construction, determines the factor maps between powers and uses them to encode two different embedding relations.
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/minimal-conjugacy-infinite-torus/tree/89674071102db76c27b2a2b5d53bfd3994e8b098). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Factor maps between minimal systems on the infinite torus
 
 Is one minimal system a factor of another on the infinite torus?

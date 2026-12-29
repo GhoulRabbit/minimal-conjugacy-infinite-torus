@@ -34,7 +34,7 @@ lemma two_clique {i j : ℕ} (h : g.adj i j) : twoSites i j ∈ clique g := by
   intro p q ne hp hq
   have mem (k : ℕ) (hk : twoSites i j k ≠ ⊥) : k = i ∨ k = j := by
     by_contra fail
-    exact hk (if_neg fail)
+    exact hk (ite_eq_right fail)
   rcases mem p hp with rfl | rfl <;> rcases mem q hq with e | e <;> subst q
   · exact False.elim (ne rfl)
   · exact h
